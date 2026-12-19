@@ -223,7 +223,7 @@ for(const b of document.querySelectorAll('[data-home-device]'))b.onclick=()=>{
  sheet(homeDetails[b.dataset.homeDevice],b);
  if(b.dataset.homeDevice!=='tasso')return;
  const wrap=node('section');wrap.className='tasso-film';wrap.setAttribute('aria-label','Tasso+ Blender cutaway');
- const film=node('video');film.src='./lab-media/tasso-cutaway.mp4';film.poster='./lab-media/tasso-cutaway.webp';film.preload='metadata';film.muted=true;film.controls=true;film.playsInline=true;film.setAttribute('aria-label','How Tasso+ collects blood');
+ const film=node('video');film.src='./lab-media/tasso-cutaway-clean.mp4';film.poster='./lab-media/tasso-cutaway-clean.webp';film.preload='metadata';film.muted=true;film.controls=true;film.playsInline=true;film.setAttribute('aria-label','How Tasso+ collects blood');
  const captions=node('track');captions.kind='captions';captions.label='English';captions.srclang='en';captions.src='./lab-media/tasso-cutaway.vtt';captions.default=true;film.append(captions);wrap.append(film);
  const chapters=node('div');chapters.className='tasso-chapters';chapters.setAttribute('aria-label','Jump to a chapter');
  for(const [sec,title] of [[0,'Seal'],[3,'Lancet'],[6.25,'Flow'],[12.25,'Peel'],[16,'Cap']]){
