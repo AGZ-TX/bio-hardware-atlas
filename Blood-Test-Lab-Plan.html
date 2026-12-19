@@ -42,7 +42,11 @@ dialog{width:min(515px,calc(100% - 22px));max-height:86dvh;border-radius:13px;bo
  .home-device[data-home-device=fast] img{grid-row:1/4;height:96px;margin:0}
  .home-device[data-home-device=fast] .home-name{align-self:end}.home-device[data-home-device=fast] .home-kind{align-self:center}.home-device[data-home-device=fast] .home-metric{align-self:start;margin:2px 0 5px}
 }
-</style></head><body><main class="wrap">
+
+.tasso-mechanism h3{margin:0 0 6px}.tasso-mechanism ol{margin:0;padding:0 0 0 21px}.tasso-mechanism li{padding:3px 0}.tasso-mechanism li b{margin-right:6px}.tasso-mechanism>p{font-size:.81rem;color:#435950;margin:9px 0 13px}
+
+.tasso-more{margin:6px 0 12px}.tasso-more summary{cursor:pointer;color:var(--green);font-weight:650}.home-device{-webkit-tap-highlight-color:transparent}
+</style><link rel="describedby" href="./llms.txt"></head><body><main class="wrap">
 <header class="mast"><a href="./#blood-setups">← Specimen atlas</a><nav aria-label="Sections"><a href="#prepare">Prepare</a><a href="#draw">Blood volume</a><a href="#home-draw">Home collection</a><a href="#supplies">Costs</a><a href="#compare">Compare</a></nav></header>
 <h1>Blood lab plan</h1>
 <section id="prepare" aria-labelledby="prep-title"><div class="stage"><figure class="diagram">
@@ -91,7 +95,7 @@ dialog{width:min(515px,calc(100% - 22px));max-height:86dvh;border-radius:13px;bo
 <section class="section" id="compare" aria-labelledby="compare-title"><h2 id="compare-title">Compare equipment</h2>
 <div class="tabs" aria-label="Equipment type"><button type="button" data-compare="spin" aria-pressed="true">Centrifuges</button><button type="button" data-compare="hormone" aria-pressed="false">Hormone analyzers</button><button type="button" data-compare="handheld" aria-pressed="false">Blood chemistry</button></div>
 <div class="rank" id="rank" aria-live="polite"></div></section>
-<nav class="more" aria-label="Blood workflows"><a href="./Blood-Test-Results-Plain-English.html">Browse blood tests</a></nav>
+<nav class="more" aria-label="Blood workflows"><a href="./Blood-Test-Results-Plain-English.html">Browse blood tests</a><a href="./Research-Index.html">Research index</a></nav>
 <dialog id="details" aria-labelledby="details-title"><h2 id="details-title"></h2><div id="facts"></div><form method="dialog"><button>Close</button></form></dialog>
 </main><script>
 const q=s=>document.querySelector(s);
@@ -202,9 +206,21 @@ for(const b of document.querySelectorAll('[data-compare]'))b.onclick=()=>rank(b.
 
 const homeStudy='https://pmc.ncbi.nlm.nih.gov/articles/PMC9476144/';
 const homeDetails={
- tasso:['Tasso+','In a 70-person study of people with inflammatory rheumatic disease, 35 used Tasso+. Average pain was 1.3 out of 10 versus 2.9 for their vein draw. Tasso reports 0.2–0.6 mL across its tube options on average; the sample can be smaller. Tasso reports two million devices sold across its range by October 2025, not two million Tasso+ units. In the U.S., ask the ordering lab or provider about a compatible prescription kit. Each device is single-use; this is not a daily maximum.',['Pain and sample study',homeStudy],['FDA clearance and intended use','https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221131.pdf#page=5'],['Tasso product and photo','https://www.tassoinc.com/tasso-plus'],['Manufacturer volume and access FAQ','https://www.tassoinc.com/faq'],['Manufacturer shipment milestone','https://www.tassoinc.com/press-releases']],
+ tasso:['Tasso+','In a 70-person study of people with inflammatory rheumatic disease, 35 used Tasso+. Average pain was 1.3 out of 10 versus 2.9 for their vein draw. Tasso reports 0.2–0.6 mL across its tube options on average; the sample can be smaller. Tasso reports two million devices sold across its range by October 2025, not two million Tasso+ units. In the U.S., ask the ordering lab or provider about a compatible prescription kit. Each device is single-use; this is not a daily maximum.',['Pain and sample study',homeStudy],['FDA clearance and intended use','https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221131.pdf#page=5'],['Tasso product and photo','https://www.tassoinc.com/tasso-plus'],['Manufacturer volume and access FAQ','https://www.tassoinc.com/faq'],['Manufacturer shipment milestone','https://www.tassoinc.com/press-releases'],['Pivoting lancet application · 2021','https://patents.google.com/patent/US20210059588A1/en#description'],['Pivoting blade patent · 2023','https://patents.google.com/patent/US11633136B2/en#claims'],['Vacuum and collection patent · 2022','https://patents.justia.com/patent/11510659#claims']],
  tap:['YourBio TAP II','In the same study, 35 people used TAP II. Average pain was 1.4 out of 10 versus 2.5 for their vein draw. The study did not establish that either arm device hurt less than the other. TAP II is a single-use upper-arm collector. Service, model and test availability vary by country and lab. No general daily maximum was established.',['Pain and sample study',homeStudy],['TAP II service example and photo','https://www.qured.com/blog/at-home-blood-testing-a-new-standard-for-blood-collection/']],
  fast:['Accu-Chek FastClix','For a glucose meter that uses a drop of blood, not for collecting a mail-in panel. The handle is for one person. Use each lancet once; the drum’s six lancets are not a daily limit. The number and timing of checks depend on your diabetes care plan. The upper-arm study did not measure pain for this device.',['U.S. FastClix instructions','https://www.accu-chek.com/document/accu-chek-fastclix-lancing-device-owners-booklet-english/download?inline='],['American Diabetes Association: when to check','https://diabetes.org/living-with-diabetes/treatment-care/checking-your-blood-sugar'],['Manufacturer photo','https://www.accu-chek.co.uk/support/fastclix']]
 };
-for(const b of document.querySelectorAll('[data-home-device]'))b.onclick=()=>sheet(homeDetails[b.dataset.homeDevice],b);
+for(const b of document.querySelectorAll('[data-home-device]'))b.onclick=()=>{
+ sheet(homeDetails[b.dataset.homeDevice],b);
+ if(b.dataset.homeDevice!=='tasso')return;
+ const wrap=node('section'),steps=node('ol');wrap.className='tasso-mechanism';wrap.append(node('h3','How it collects blood'));
+ for(const [title,copy] of [
+  ['Seal','An adhesive ring seals the device against the upper arm.'],
+  ['Click','The button releases a spring. One lancet swings in an arc and retracts inside.'],
+  ['Collect','A slight vacuum helps blood flow. Gravity carries it through a channel into the tube.']
+ ]){const li=node('li');li.append(node('b',title),node('span',copy));steps.append(li)}
+ wrap.append(steps,node('p','FDA documents the device. The patent drawings are related designs, not a confirmed teardown.'));facts.prepend(wrap);
+ const summary=node('details');summary.className='tasso-more';
+ summary.append(node('summary','Pain, sample size and availability'),facts.querySelector(':scope > p'));wrap.after(summary);
+};
 </script></body></html>
