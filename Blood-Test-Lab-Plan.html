@@ -43,9 +43,18 @@ dialog{width:min(515px,calc(100% - 22px));max-height:86dvh;border-radius:13px;bo
  .home-device[data-home-device=fast] .home-name{align-self:end}.home-device[data-home-device=fast] .home-kind{align-self:center}.home-device[data-home-device=fast] .home-metric{align-self:start;margin:2px 0 5px}
 }
 
-.tasso-mechanism h3{margin:0 0 6px}.tasso-mechanism ol{margin:0;padding:0 0 0 21px}.tasso-mechanism li{padding:3px 0}.tasso-mechanism li b{margin-right:6px}.tasso-mechanism>p{font-size:.81rem;color:#435950;margin:9px 0 13px}
 
 .tasso-more{margin:6px 0 12px}.tasso-more summary{cursor:pointer;color:var(--green);font-weight:650}.home-device{-webkit-tap-highlight-color:transparent}
+
+dialog.tasso-open{width:min(920px,calc(100% - 24px));max-width:none}
+.tasso-film video{display:block;width:100%;aspect-ratio:16/9;background:#171e21;border-radius:9px}
+.tasso-film video::cue{background:rgba(15,22,22,.87);font-family:system-ui,sans-serif}
+.tasso-chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 0}
+.tasso-chapters button{border:1px solid var(--rule);background:#eff2e9;color:var(--green);border-radius:7px;padding:8px 2px;font:inherit;font-size:.82rem;font-weight:650;min-width:0;cursor:pointer}
+.tasso-chapters button:focus-visible{outline:2px solid var(--green)}
+.tasso-film>p{font-size:.8rem;color:#455850;margin:0 0 9px}
+
+.tasso-open h2{margin:0 0 10px}.tasso-film video:focus-visible{outline:2px solid #477f70;outline-offset:3px}
 </style><link rel="describedby" href="./llms.txt"></head><body><main class="wrap">
 <header class="mast"><a href="./#blood-setups">← Specimen atlas</a><nav aria-label="Sections"><a href="#prepare">Prepare</a><a href="#draw">Blood volume</a><a href="#home-draw">Home collection</a><a href="#supplies">Costs</a><a href="#compare">Compare</a></nav></header>
 <h1>Blood lab plan</h1>
@@ -213,14 +222,15 @@ const homeDetails={
 for(const b of document.querySelectorAll('[data-home-device]'))b.onclick=()=>{
  sheet(homeDetails[b.dataset.homeDevice],b);
  if(b.dataset.homeDevice!=='tasso')return;
- const wrap=node('section'),steps=node('ol');wrap.className='tasso-mechanism';wrap.append(node('h3','How it collects blood'));
- for(const [title,copy] of [
-  ['Seal','An adhesive ring seals the device against the upper arm.'],
-  ['Click','The button releases a spring. One lancet swings in an arc and retracts inside.'],
-  ['Collect','A slight vacuum helps blood flow. Gravity carries it through a channel into the tube.']
- ]){const li=node('li');li.append(node('b',title),node('span',copy));steps.append(li)}
- wrap.append(steps,node('p','FDA documents the device. The patent drawings are related designs, not a confirmed teardown.'));facts.prepend(wrap);
- const summary=node('details');summary.className='tasso-more';
- summary.append(node('summary','Pain, sample size and availability'),facts.querySelector(':scope > p'));wrap.after(summary);
+ const wrap=node('section');wrap.className='tasso-film';wrap.setAttribute('aria-label','Tasso+ Blender cutaway');
+ const film=node('video');film.src='./lab-media/tasso-cutaway.mp4';film.poster='./lab-media/tasso-cutaway.webp';film.preload='metadata';film.muted=true;film.controls=true;film.playsInline=true;film.setAttribute('aria-label','How Tasso+ collects blood');
+ const captions=node('track');captions.kind='captions';captions.label='English';captions.srclang='en';captions.src='./lab-media/tasso-cutaway.vtt';captions.default=true;film.append(captions);wrap.append(film);
+ const chapters=node('div');chapters.className='tasso-chapters';chapters.setAttribute('aria-label','Jump to a chapter');
+ for(const [sec,title] of [[0,'Seal'],[3,'Lancet'],[6.25,'Flow'],[12.25,'Peel'],[16,'Cap']]){
+  const chapter=node('button',title);chapter.type='button';chapter.onclick=()=>{film.currentTime=sec;film.play().catch(()=>{})};chapters.append(chapter)
+ }
+ wrap.append(chapters,node('p','Illustrated cutaway · motion slowed, filling sped up · not a factory teardown'));facts.prepend(wrap);dialog.classList.add('tasso-open');
+ const refs=node('details');refs.className='tasso-more';refs.append(node('summary','Sources and device details'),facts.querySelector(':scope > p'),facts.querySelector(':scope > ul'));wrap.after(refs);
+ const clean=()=>{film.pause();dialog.classList.remove('tasso-open')};dialog.addEventListener('close',clean,{once:true});
 };
 </script></body></html>
