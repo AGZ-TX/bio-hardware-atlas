@@ -63,6 +63,36 @@ dialog{border:1px solid var(--line);border-radius:16px;max-width:min(640px,calc(
 .ov-measure-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
 .ov-set-grid,.ov-chem-grid{align-items:start}
 
+/* Photo-first blood setup comparison: compact visible text, preserved disclosure. */
+.ov-set-head{margin-bottom:12px}
+.ov-set-head p{margin:4px 0}
+.ov-set-head a{font-size:12px}
+.ov-prep{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:0;margin:0 0 19px;padding:0;background:#f4f7ef;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ov-prep-body{padding:12px 16px}
+.ov-prep h4,.ov-measure-head h4{margin:0 0 4px}
+.ov-prep-stat{display:block;font-size:12px;margin:6px 0;color:var(--ink)}
+.ov-prep details summary{font-size:12px}
+.ov-photo{margin:0;background:white;display:flex;flex-direction:column;min-width:0}
+.ov-photo img{width:100%;display:block;object-fit:contain;background:#fff;height:138px;padding:11px;box-sizing:border-box}
+.ov-photo figcaption{margin:0;padding:4px 10px 5px;font-size:10px;color:var(--mute);min-height:22px;background:#f5f7f2;line-height:1.22}
+.ov-photo figcaption a{color:inherit;text-decoration-color:#98a9a0;text-underline-offset:2px}
+.ov-photo-gel img{height:166px;padding:0;object-fit:cover;object-position:center 53%}
+.ov-photo-gel figcaption{font-size:11px}
+.ov-set-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ov-set{padding:0;overflow:hidden;border-radius:9px}
+.ov-set-body{padding:8px 10px}
+.ov-set .ov-set-status{font-size:10px}
+.ov-set h4{font-size:14px;margin:2px 0 0;line-height:1.2}
+.ov-set label{margin:5px 0 1px;padding:5px 0;cursor:pointer}
+.ov-meter{margin:6px 0 0;height:3px}
+.ov-meter b{height:3px}
+.ov-measure-note{margin:3px 0 9px}
+@media(max-width:770px){.ov-set-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.ov-prep{grid-template-columns:1fr}.ov-photo-gel img{height:145px}.ov-prep-body{padding:9px 11px 11px}.ov-photo img:not(.ov-photo-gel img){height:101px;padding:8px}.ov-set h4{font-size:13px}.ov-set-body{padding:7px 8px}.ov-setups{padding:8px}.ov-photo figcaption{padding:4px 6px 5px}.ov-set-grid{gap:6px}}
+@media(min-width:1050px){.ov-set-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.ov-set-body h4{min-height:2.4em}.ov-photo figcaption{min-height:29px}}
+.ov .ov-controls select,.ov .ov-pickers select{width:100%;min-width:0}
+@media(max-width:620px){.ov-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head><body><main class="wrap">
 <header class="mast"><span class="brand"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 15L9 4l9 12H2z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 12l9-4M9 12l9-.5M9 12l9 3" stroke="currentColor" stroke-width="1"/></svg>Bio Hardware</span><nav aria-label="Browse"><a href="#overlap">Overlap</a><a href="#spec3d">3D tests</a><a href="#specimens">Specimens</a><a href="#lab">Lab tools</a></nav></header>
 <h1>Specimen spectrum</h1>
@@ -77,10 +107,10 @@ dialog{border:1px solid var(--line);border-radius:16px;max-width:min(640px,calc(
 <section id="overlap" class="ov" aria-labelledby="ov-title">
  <header><div class="ov-eye">METHOD COMPARISON</div><h2 id="ov-title">What tests share</h2><p>Find tests that use the same type of tool or follow the same step.</p></header>
  <section id="blood-setups" class="ov-setups" aria-labelledby="bu-title">
-   <div class="ov-set-head"><div><h3 id="bu-title">Blood testing: prepare, then measure</h3><p>Preparing blood and measuring a marker are two different jobs. <a href="./Blood-Test-Lab-Plan.html">Centrifuge specs, blood volume &amp; prices</a></p></div></div>
+   <div class="ov-set-head"><div><h3 id="bu-title">Blood testing: prepare, then measure</h3><p><a href="./Blood-Test-Lab-Plan.html">Open blood lab plan</a></p></div></div>
    <div class="ov-prep"></div>
    <div class="ov-measure-head"><h4><span>2</span> Measure with an analyzer</h4><div class="ov-score" aria-live="polite"></div></div>
-   <p class="ov-measure-note">Choose analyzers to compare coverage. If two can measure the same marker, it counts once.</p>
+   <p class="ov-measure-note">Select analyzers to compare coverage.</p>
    <div class="ov-set-grid"></div>
    <div class="ov-summary"></div>
    <details class="ov-manual ov-reagents"><summary>Which chemicals are shared?</summary><div class="ov-chem-grid"></div></details>
@@ -681,6 +711,15 @@ return {newStudio};
   const not=bloodMarkers.filter(k=>!covered.has(k));
   const d=N('details');d.append(mk('summary','Not covered by this selection ('+not.length+')'),mk('p',labels(not)||'None.'));target.append(d);
  }
+ const pictures={
+  gel:['Open centrifuge rotor with a balanced pair of blood tubes and a separated sample beside it','Gel-tube example · Blender render',null],
+  e402:['Roche cobas e 402 analyzer','Roche model photo','https://diagnostics.roche.com/us/en/products/instruments/cobas-e-402-ins-6350.html'],
+  c503:['Roche cobas c 503 analytical unit','Roche model photo','https://diagnostics.roche.com/us/en/products/instruments/cobas-c-503-ins-3591.html'],
+  elements:['Thermo Scientific iCAP RQ ICP–MS instrument','Example: Thermo Scientific iCAP RQ','https://documents.thermofisher.com/TFS-Assets/CMD/Specification-Sheets/PS-43318-ICP-MS-iCAP-RQ-PS43318-EN.pdf#page=1'],
+  steroids:['SCIEX Triple Quad 4500 mass spectrometer','Example: SCIEX Triple Quad 4500 MS','https://sciex.com/products/mass-spectrometers/triple-quad-systems/triple-quad-4500-system'],
+  ae:['Agilent 1260 Infinity II liquid chromatography stack','Example: Agilent 1260 Infinity II LC','https://www.agilent.com/en/promotions/lc-price-offer']
+ };
+ const picture=(id)=>{const [alt,credit,src]=pictures[id],f=mk('figure',null,'ov-photo ov-photo-'+id),im=N('img'),c=mk('figcaption');im.src='./overlap-media/'+id+'.webp';im.alt=alt;im.decoding='async';if(src)c.append(makeLink(credit,src));else c.textContent=credit;f.append(im,c);return f};
  const prep=q('.ov-prep'), spin=D.rows.filter(r=>r.s==='blood'&&r.e.includes('centrifuge')), spinMarkers=[...new Set(spin.flatMap(r=>r.marker))];
  const h=mk('h4');h.append(mk('span','1'),document.createTextNode(' Prepare the sample'));
  const stats=mk('strong','A centrifuge is used in '+spin.length+' of '+D.rows.filter(r=>r.s==='blood').length+' blood test methods','ov-prep-stat');
@@ -694,20 +733,21 @@ return {newStudio};
  dl.append(jump);
  const ref=mk('div',null,'ov-sources');ref.append(makeLink('Mayo: preparing blood samples','https://www.mayocliniclabs.com/specimen/preparation/index.php?question=1'));
  dl.append(ref);
- prep.append(h,stats,mk('p','A centrifuge spins blood to separate its parts. The analyzer measures what’s in the prepared sample.'),mk('p','Some tests use whole blood and skip this step, including a complete blood count and the A1c methods shown here.'),dl);
+ dl.insertBefore(mk('p','Some tests use whole blood and skip this step, including a complete blood count and the A1c methods shown here.'),dl.children[1]);
+ const prepBody=mk('div',null,'ov-prep-body');prepBody.append(h,mk('p','Centrifuge: separates blood into layers. It doesn’t measure markers.'),stats,dl);prep.append(picture('gel'),prepBody);
  for(const s of D.sets.filter(s=>s[0]!=='prep')){
   const [id,tier,title,subtitle,keys,note,limit,refs]=s;
   const card=mk('article',null,'ov-set'),meter=mk('div',null,'ov-meter'),fill=N('b');fill.style.width=(100*keys.length/8)+'%';meter.append(fill);
   const flag=N('input');flag.type='checkbox';flag.checked=chosen.has(id);flag.setAttribute('aria-label','Include '+title);
   flag.onchange=()=>{if(flag.checked)chosen.add(id);else chosen.delete(id);summary()};
-  const l=N('label');l.append(flag,document.createTextNode(keys.length+' '+(keys.length===1?'marker':'markers')+' this analyzer can measure'));
+  const l=N('label');l.append(flag,document.createTextNode('Include · '+keys.length+' markers'));
   const d=N('details');d.append(mk('summary','Coverage & supplies'),mk('p',subtitle+(keys.length?' · '+labels(keys):'')),mk('p',note),mk('p',limit));
   if(id==='e402'){
     const pack=N('details'), ul=N('ul');pack.append(mk('summary','Individual U.S. reagent packs'));
     for(const k of keys){const [name,number,url]=D.packs[k],li=N('li');li.append(makeLink(name+' · '+number,url));ul.append(li)}pack.append(ul);d.append(pack);
   }
   const links=mk('div',null,'ov-sources');for(const [name,url] of refs)links.append(makeLink(name,url));d.append(links);
-  card.append(mk('div',tier,'ov-set-status'),mk('h4',title),meter,l,d);q('.ov-set-grid').append(card);
+  const cardBody=mk('div',null,'ov-set-body');cardBody.append(mk('div',tier.includes('separate')?'Separate assays':'Combined method','ov-set-status'),mk('h4',title),meter,l,d);card.append(picture(id),cardBody);q('.ov-set-grid').append(card);
  }
  for(const [name,kind,ids,note] of D.chemGroups){
    const el=mk('details',null,'ov-method');el.append(mk('summary',name),mk('p',kind+': '+note));
