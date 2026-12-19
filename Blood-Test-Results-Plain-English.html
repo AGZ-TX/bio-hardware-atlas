@@ -180,7 +180,11 @@ dialog .motion-lab{margin-bottom:12px}
 .notes-sheet-content>a{display:block;margin-top:8px}
 .result-band:nth-child(4) .colorwash{background:linear-gradient(90deg,#df967f,#cf7485)}
 .result-strip:has(.band-3) .band-2 .colorwash{background:linear-gradient(90deg,#73b5b5,#98cca9)}
-</style></head><body><main class="wrap">
+html.blood-embedded .mast,html.blood-embedded #spectrum,html.blood-embedded #specimens,html.blood-embedded #lab,html.blood-embedded .pagefoot,html.blood-embedded .blood-head{display:none!important}
+html.blood-embedded .wrap{width:100%;max-width:none}
+html.blood-embedded .blood3{margin:0;padding:0;border:0}
+html.blood-embedded #walk-view>div{margin-block:0}
+</style><script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("blood-embedded");</script></head><body><main class="wrap">
 <header class="mast"><span class="brand"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 15L9 4l9 12H2z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 12l9-4M9 12l9-.5M9 12l9 3" stroke="currentColor" stroke-width="1"/></svg>Bio Hardware</span><nav aria-label="Browse"><a href="#blood-walkthrough">Blood in 3D</a><a href="#spectrum">Spectrum</a><a href="#specimens">Specimens</a><a href="#lab">Lab tools</a></nav></header>
 <section class="work blood3" id="blood-walkthrough" aria-labelledby="walk-title">
  <div class="blood-head"><div><h1 id="walk-title">Blood tests in 3D</h1></div>
@@ -1780,4 +1784,16 @@ document.addEventListener('click',ev=>{
 draw();initWalk();wireMotion();
 
 </script>
-</body></html>
+<script>(()=>{
+ if(!document.documentElement.classList.contains('blood-embedded')||parent===window)return;
+ const panel=document.getElementById('blood-walkthrough'),select=document.getElementById('walk-method');
+ const origin=location.protocol==='file:'?'*':location.origin;
+ function report(){parent.postMessage({kind:'atlas-blood-size',height:Math.ceil(panel.getBoundingClientRect().bottom+scrollY)+12},origin);}
+ new ResizeObserver(report).observe(panel);report();
+ addEventListener('message',e=>{
+  if(e.source!==parent||(origin!=='*'&&e.origin!==origin)||e.data?.kind!=='atlas-blood-select')return;
+  if(![...select.options].some(o=>o.value===e.data.marker))return;
+  select.value=e.data.marker;select.dispatchEvent(new Event('change'));report();
+ });
+})();
+</script></body></html>
