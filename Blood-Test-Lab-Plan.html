@@ -18,7 +18,16 @@ dialog{width:min(515px,calc(100% - 22px));max-height:86dvh;border-radius:13px;bo
 .product-photo{height:155px;display:block;border-radius:7px;overflow:hidden;background:#fff;margin-bottom:9px}.product-photo img{width:100%;height:100%;object-fit:contain;display:block}.price-detail{border:0;background:none;text-align:left;width:100%;padding:0;border-radius:5px}
 .item{display:flex;flex-direction:column;justify-content:flex-end}.item .price-detail{margin-top:auto}
 @media(max-width:690px){.product-photo{height:95px}.item{justify-content:flex-start}.item .price-detail{margin-top:0}.diagram img{max-height:none}}
-.volume-track{height:11px;margin:18px 0 7px;border-radius:10px;background:#d6e1d7;position:relative}.volume-track i{position:absolute;left:31%;width:47%;height:100%;border-radius:10px;background:#498a72}.rank{padding:14px 17px;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}.rank h3{margin:0 0 9px}.rank-row{display:grid;grid-template-columns:minmax(115px,2.2fr) minmax(40px,3fr) minmax(65px,auto);align-items:center;gap:5px 12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}.rank-row:last-of-type{border:0}.rank-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.rank-bar{height:8px;background:#e2eade;border-radius:99px;overflow:hidden}.rank-bar i{height:100%;display:block;background:#548a77;border-radius:99px}.rank .source{color:var(--green)}@media(max-width:390px){.mast nav{gap:7px}.mast>a{font-size:12px}.rank-row{font-size:12px}}</style></head><body><main class="wrap">
+.volume-track{height:11px;margin:18px 0 7px;border-radius:10px;background:#d6e1d7;position:relative}.volume-track i{position:absolute;left:32%;width:46%;height:100%;border-radius:10px;background:#498a72}
+.rank{padding:14px 17px;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}.rank h3{margin:0 0 9px}
+.rank-row{display:grid;grid-template-columns:72px minmax(130px,2.4fr) minmax(30px,2fr) minmax(50px,auto) 12px;align-items:center;gap:6px 12px;padding:10px 5px;border:0;border-bottom:1px solid var(--rule);width:100%;text-align:left;background:none;font:inherit;color:inherit;cursor:pointer}
+.rank-row:last-of-type{border-bottom:0}.rank-row{-webkit-tap-highlight-color:transparent}.rank-row:hover{background:#edf2ea}.rank-row:focus-visible{outline:2px solid var(--green);outline-offset:1px}.rank-name{font-weight:650}.rank-name small{display:block;color:#526258;font-weight:400;font-size:.79em}.rank-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.rank-bar{height:8px;background:#e2eade;border-radius:99px;overflow:hidden}.rank-bar i{height:100%;display:block;background:#548a77;border-radius:99px}.rank-next{font-size:1.3em;color:#326455}.rank-pic{overflow:hidden;background:#fff;border-radius:6px;display:block}.rank-pic img{display:block;width:100%;height:52px;object-fit:contain}.rank-limit{font-size:.82rem;color:#53665c;margin:9px 4px 0}.compare-figure{margin:0 0 14px}.compare-figure figcaption{font-size:.82rem;color:#53665c}.model-patents h3{margin-bottom:4px}.compare-photo{display:block;width:100%;height:150px;object-fit:contain;border-radius:8px;background:white;margin:0 0 12px}
+.spoon-chart{display:grid;gap:6px;padding:13px 0;margin:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.volume .vnum{margin-top:7px}.spoon-line{display:grid;grid-template-columns:155px 1fr;align-items:center;gap:8px}.spoon-pics{display:flex;gap:5px;align-items:center}.spoon-chart a{color:#4a5e55;font-size:.8rem;width:max-content;max-width:100%}
+.spoon-slot{position:relative;display:block;width:clamp(38px,10vw,76px);height:30px}.spoon-slot img{width:100%;height:calc(100% - 5px);object-fit:contain;display:block}.spoon-slot:after{content:'';position:absolute;inset:auto 2px 0;height:3px;border-radius:5px;background:linear-gradient(to right,#4b806a var(--fill),#dbe6dc var(--fill))}
+@media(max-width:560px){.rank{padding:10px}.rank-row{grid-template-columns:56px 1fr auto 10px;gap:5px 8px;font-size:.86rem}.rank-bar{grid-column:2/4;grid-row:2;height:5px}.rank-next{grid-column:4;grid-row:1/3}.rank-pic img{height:44px}.spoon-line{grid-template-columns:120px 1fr;font-size:.82rem}.spoon-slot{height:23px}}
+@media(max-width:390px){.mast nav{gap:7px}.mast>a{font-size:12px}}
+</style></head><body><main class="wrap">
 <header class="mast"><a href="./#blood-setups">← Specimen atlas</a><nav aria-label="Sections"><a href="#prepare">Prepare</a><a href="#draw">Blood volume</a><a href="#supplies">Costs</a><a href="#compare">Compare</a></nav></header>
 <h1>Blood lab plan</h1>
 <section id="prepare" aria-labelledby="prep-title"><div class="stage"><figure class="diagram">
@@ -33,6 +42,7 @@ dialog{width:min(515px,calc(100% - 22px));max-height:86dvh;border-radius:13px;bo
 <figure class="volume"><div class="vnum" id="draw-number" aria-live="polite">16–39 mL</div>
 <div class="volume-track" aria-hidden="true"><i id="range"></i></div>
 <div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50 mL</span></div>
+<div class="spoon-chart" id="spoon-chart" aria-label="Same volume in level measuring tablespoons"></div>
 <div class="breakdown"><span style="--sw:#498a72"><i></i><b>Estimated draw</b></span><span id="draw-addon" hidden>Includes a 10 mL amyloid draw</span></div>
 <button type="button" class="source" data-detail="draw">Volume breakdown</button></figure></section>
 <section class="section" id="supplies" aria-labelledby="cost-title"><div class="sectop"><h2 id="cost-title">Costs</h2><span class="scopes">U.S. listings · Dec 2026</span></div>
@@ -53,13 +63,13 @@ whole:['Whole blood stays mixed',[['Examples','CBC, vitamin B1 and A1c']],['No s
 const prices={
 supplies:[
  ['Gold-top tube','$0.42','per tube · case of 1,000','tube','BD 367983 public case price: $419.77 for 1,000. A separate box listing was $45.63 for 100. Neither is a wholesale contract.',['Case listing','https://heymedsupply.com/bd-vacutainer-plus-venous-blood-collection-tube-serum-tube-clot-activator-separator-gel-13-x-75-mm-3-5-ml-gold-bd-hemogard-closure-plastic-tube-367983-case-1000/'],['Box listing','https://www.blowoutmedical.com/bd-vacutainer-plus-serum-tube-gold-bd-hemogard-closure-13-x-75mm-x-3-5ml-13-x-75-mm-367983.html']],
- ['Magnesium dye','$181','5 g package','bottle','Xylidyl blue I, TCI A5007. Raw chemical list price, not a ready-to-run magnesium kit.',['TCI price','https://www.tcichemicals.com/US/en/p/A5007']],
+ ['Magnesium reagent kit','$111','Two 60 mL bottles','bottle','Filtrous CHM-MAG-0800 uses the xylidyl blue method. It is a different product from the dry dye. Confirm instrument compatibility.',['Filtrous kit listing','https://filtrous.com/products/magnesium-chemistry-reagents-r-60ml-2'],['TCI dry dye · $181 per 5 g','https://www.tcichemicals.com/US/en/p/A5007']],
  ['Glucose reagent','$0.69','per test at pack capacity','pack','$554.67 for 800 nominal tests. Check module compatibility. Controls, waste, labor and analyzer cost are separate.',['GLUC3 price','https://www.ciamedical.com/roche-04404483190-each-glucose-hk-cassette-test-800-count-f-cobas-integra-gen-3-ea']]],
 gear:[
  ['Refrigerated centrifuge','$15,607','reference list price','machine','Historical Eppendorf 5810R list-price benchmark, not a current offer. Confirm which rotors and tube holders are included.',['Reseller reference','https://www.thelabworldgroup.com/product/eppendorf-centrifuge-5810r/']],
  ['Handheld analyzer','$4,950','refurbished asking price','pack','Public Abbott i-STAT 1 asking price from a different seller than the model photo. Its cartridge measures a subset of chemistry markers, not the whole atlas.',['Analyzer listing','https://www.dotmed.com/listing/chemistry-analyzer/abbott-labs/abbott-i-stat-1/901397']],
  ['Hormone analyzer','Quote','instrument + packs','machine','Roche cobas e 402 supports eight atlas markers on separate packs. An exact installed price needs a quote.',['Roche assay menu','https://diagnostics.roche.com/us/en/products/instruments/cobas-e-402-ins-6350.html']]]};
-const photo={"Gold-top tube": ["bd.webp", "https://heymedsupply.com/bd-vacutainer-plus-venous-blood-collection-tube-serum-tube-clot-activator-separator-gel-13-x-75-mm-3-5-ml-gold-bd-hemogard-closure-plastic-tube-367983-case-1000/", "BD Vacutainer 367983, Medicaleshop product photograph"], "Glucose reagent": ["glucose.webp", "https://www.ciamedical.com/roche-04404483190-each-glucose-hk-cassette-test-800-count-f-cobas-integra-gen-3-ea", "Roche GLUC3 04404483190, manufacturer pack photograph"], "Refrigerated centrifuge": ["eppendorf.webp", "https://www.thelabworldgroup.com/product/eppendorf-centrifuge-5810r/", "Eppendorf 5810 R, manufacturer photograph; rotor configuration may differ"], "Handheld analyzer": ["istat.webp", "https://www.blockscientific.com/abbott-i-stat-1-system", "Abbott i-STAT 1, Block Scientific model photo, not the photographed unit in another seller’s listing"], "Hormone analyzer": ["e402.webp", "https://diagnostics.roche.com/us/en/products/instruments/cobas-e-402-ins-6350.html", "Roche cobas e 402, manufacturer model photo"]};
+const photo={"Gold-top tube": ["bd.webp", "https://heymedsupply.com/bd-vacutainer-plus-venous-blood-collection-tube-serum-tube-clot-activator-separator-gel-13-x-75-mm-3-5-ml-gold-bd-hemogard-closure-plastic-tube-367983-case-1000/", "BD Vacutainer 367983, Medicaleshop product photograph"], "Glucose reagent": ["glucose.webp", "https://www.ciamedical.com/roche-04404483190-each-glucose-hk-cassette-test-800-count-f-cobas-integra-gen-3-ea", "Roche GLUC3 04404483190, manufacturer pack photograph"], "Refrigerated centrifuge": ["eppendorf.webp", "https://www.thelabworldgroup.com/product/eppendorf-centrifuge-5810r/", "Eppendorf 5810 R, manufacturer photograph; rotor configuration may differ"], "Handheld analyzer": ["istat.webp", "https://www.blockscientific.com/abbott-i-stat-1-system", "Abbott i-STAT 1, Block Scientific model photo, not the photographed unit in another seller’s listing"], "Hormone analyzer": ["e402.webp", "https://diagnostics.roche.com/us/en/products/instruments/cobas-e-402-ins-6350.html", "Roche cobas e 402, manufacturer model photo"], "Magnesium reagent kit": ["filtrous.webp", "https://filtrous.com/products/magnesium-chemistry-reagents-r-60ml-2", "Filtrous CHM-MAG-0800 box and two labeled magnesium reagent bottles"]};
 const processMedia={
  standard:['gel.webp','Blender render of a stopped centrifuge rotor and a gold-cap tube with separated blood layers.'],
  cold:['cold.webp','Blender render of a chilled green-cap tube and its pale plasma above the cells.'],
@@ -73,7 +83,20 @@ function pressed(attr,id){for(const b of document.querySelectorAll('[data-'+attr
 for(const b of document.querySelectorAll('[data-prep]'))b.onclick=()=>{period=b.dataset.prep;pressed('prep',period);const [caption,spec]=prep[period];q('#prep-data').replaceChildren(...spec.flatMap(([k,v])=>[node('dt',k),node('dd',v)]));const [file,alt]=processMedia[period],v=q('#prep-visual');v.src='./lab-media/'+file;v.alt=alt};
 q('#prep-source').onclick=e=>sheet(prep[period][2],e.currentTarget);
 q('[data-detail="draw"]').onclick=e=>sheet(['Volume breakdown','The estimate combines serum and plasma needs with tubes that keep whole blood. It assumes 40–50% liquid recovery. The larger estimate adds one 10 mL PrecivityAD2 draw. This is not a draw order.',['Labcorp sample-volume guidance','https://www.labcorp.com/test-menu/resources/blood-specimens-chemistry-and-hematology'],['C2N collection specifications','https://precivityad.com/s/The_PrecivityAD2_Blood_Test_Specifications_27July2023.pdf#page=1']],e.currentTarget);
-for(const b of document.querySelectorAll('[data-draw]'))b.onclick=()=>{const on=b.dataset.draw==='extra';pressed('draw',b.dataset.draw);q('#draw-number').textContent=on?'26–49 mL':'16–39 mL';q('#range').style.left=on?'51%':'31%';q('#range').style.width='47%';q('#draw-addon').hidden=!on};
+function showSpoons(extra){
+ const chart=q('#spoon-chart'), [lo,hi]=extra?[26,49]:[16,39];
+ chart.replaceChildren();
+ for(const [label,ml] of [['Low end',lo],['High end',hi]]){
+  const line=node('div');line.className='spoon-line';
+  const value=node('b',label+' · '+(ml/15).toFixed(1)+' tbsp');
+  const pics=node('div');pics.className='spoon-pics';pics.setAttribute('aria-hidden','true');
+  for(let i=0;i<Math.ceil(ml/15);i++){const slot=node('span');slot.className='spoon-slot';slot.style.setProperty('--fill',Math.min(100,Math.max(0,(ml/15-i)*100))+'%');const img=node('img');img.src='./lab-media/spoon.webp';img.alt='';img.width=142;img.height=48;slot.append(img);pics.append(slot)}
+  line.append(value,pics);chart.append(line)
+ }
+ const key=node('a','1 measuring tablespoon = 15 mL');key.href='https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies';chart.append(key);
+}
+showSpoons(false);
+for(const b of document.querySelectorAll('[data-draw]'))b.onclick=()=>{const on=b.dataset.draw==='extra';pressed('draw',b.dataset.draw);q('#draw-number').textContent=on?'26–49 mL':'16–39 mL';q('#range').style.left=on?'52%':'32%';q('#range').style.width='46%';q('#draw-addon').hidden=!on;showSpoons(on)};
 function list(key){pressed('price',key);q('#price-list').replaceChildren(...prices[key].map(item=>{
  const card=node('article');card.className='item';const info=photo[item[0]];
  if(info){const pic=node('a');pic.className='product-photo';pic.href=info[1];pic.setAttribute('aria-label','Open listing for '+item[0]);
@@ -82,24 +105,58 @@ function list(key){pressed('price',key);q('#price-list').replaceChildren(...pric
  button.append(node('strong',item[0]),node('b',item[1]),node('span',item[2]));button.onclick=()=>sheet([item[0],...item.slice(4)],button);card.append(button);return card
  }))}
 for(const b of document.querySelectorAll('[data-price]'))b.onclick=()=>list(b.dataset.price);
-list('supplies');const comparisons={
-spin:['Nominal bucket capacity','L',[
- ['Eppendorf 5910 Ri',4],['Thermo ST4R Plus · TX-1000',4],['Eppendorf 5810 R · S-4-104',3],['Beckman V-15R · VS 4.750',3],['Eppendorf 5810 R · A-4-81',2]],
- ['Centrifuge designs','Larger buckets can hold more nominal volume. The rotor and adapters determine the actual tube count. These ratings do not rank accuracy or cold performance.',['Eppendorf 5910 Ri','https://www.eppendorf.com/us-en/Products/Centrifugation/Multipurpose-Centrifuges/Centrifuge-5910Ri-p-PF-963296'],['Thermo TX-1000','https://www.thermofisher.com/order/catalog/product/75003017'],['Eppendorf 5810 R and rotors','https://www.eppendorf.com/product-media/doc/en/337722/Centrifugation_Operating-manual_Centrifuge-5804-5804-R_Centrifuge-5810-5810-R.pdf'],['Beckman rotor datasheet','https://pages.beckman.com/rs/682-XWP-826/images/fmna-cent-allegra-v15r-datasheet-22-04-img-906x650.PDF#page=6'],['Patent: rotor and hangers','https://patents.google.com/patent/US11247215B2/en'],['Patent: aerodynamic bucket design','https://patents.google.com/patent/US6746391B2/en']]],
-hormone:['Rated maximum tests per hour','/hr',[['Roche cobas e 801',300],['Roche cobas e 402',120]],
- ['Roche analyzer designs','A faster rated analyzer is not necessarily more accurate. FDA compared TSH on the two platforms using 174 serum specimens. That comparison did not establish an accuracy winner.',['Roche e 801 rating','https://diagnostics.roche.com/global/en/products/instruments/cobas-e-801-ins-2202.html'],['Roche e 402 rating','https://diagnostics.roche.com/us/en/products/instruments/cobas-e-402-ins-6350.html'],['FDA TSH comparison','https://www.accessdata.fda.gov/cdrh_docs/reviews/K220134.pdf#page=31'],['Patent: magnetic particle handling','https://patents.google.com/patent/US10422797B2/en#claims'],['Patent: light detection cell','https://patents.google.com/patent/US5744367A/en#claims']]],
-handheld:['Blood used by the device · least first','µL',[['Siemens epoc · syringe',92],['Abbott i-STAT 1 · CHEM8+',95],['Nova Prime Plus · benchtop',135]],
- ['Blood chemistry designs','These devices don’t measure identical panels. The values are device inputs, not blood draw sizes. The published timing windows are different, so there is no fair speed ranking. FDA compares i-STAT glucose and creatinine against a lab analyzer; it does not rank all three devices.',['Siemens sample specifications','https://www.siemens-healthineers.com/blood-gas/blood-gas-systems/epoc-blood-analysis-system'],['FDA i-STAT comparison','https://www.accessdata.fda.gov/cdrh_docs/reviews/K183678.pdf#page=14'],['Nova specifications','https://www.novabiomedical.com/blood-gas-analyzers/stat-profile-prime-plus/'],['Patent: disposable cartridge','https://patents.google.com/patent/US9592507B2/en'],['Patent: reader and cartridge interface','https://patents.google.com/patent/US8747747B2/en']]]
+list('supplies');const bro='https://www.camlab.co.uk/amfile/file/download/file/809/product/112745/#page=10';
+const stages={
+ spin:['Bucket capacity','L','More bucket space does not mean better test results. Tube count also depends on the adapter.'],
+ hormone:['Rated tests per hour','/hr','Rated speed is not accuracy. FDA compared TSH on the two Roche platforms, but did not establish an accuracy winner.'],
+ handheld:['Blood used by the device','µL','Smallest sample first. This is what the device uses, not how much blood is drawn. The three test panels differ.']
 };
-function rank(k){pressed('compare',k);
- const [title,unit,rows,detail]=comparisons[k], el=q('#rank'), max=Math.max(...rows.map(x=>x[1]));
- el.replaceChildren(node('h3',title));
- for(const [label,val] of rows){
-  const row=node('div'), bar=node('div'), fill=node('i'), count=node('span',unit==='/hr'?val+'/hr':val+' '+unit);
-  row.className='rank-row';bar.className='rank-bar';bar.setAttribute('aria-hidden','true');count.className='rank-num';fill.style.width=(100*val/max)+'%';bar.append(fill);row.append(node('span',label),bar,count);el.append(row)
+const patents={
+ ep:[['Bucket noise reduction · granted 2004','https://patents.justia.com/patent/6746391'],['Rotor and hanger design · granted 2022','https://patents.justia.com/patent/11247215']],
+ roche:[['Light detection cell · granted 1998','https://patents.justia.com/patent/5744367'],['Magnetic particle handling · granted 2019','https://patents.justia.com/patent/10422797']],
+ abbott:[['Reader and cartridge design · granted 2014','https://patents.justia.com/patent/8747747'],['Disposable cartridge housing · granted 2017','https://patents.justia.com/patent/9592507']]
+};
+const rowsByType={
+ spin:[
+ ['Eppendorf 5910 Ri',4,'2021 launch','5910.webp','Photo: centrifuge','A refrigerated centrifuge with a swing-out rotor. The published 4 L capacity uses four 1 L containers.',[['2021 Eppendorf launch','https://www.eppendorf.com/cn-en/company-careers/news-media/newsroom/eppendorf-introduces-multipurpose-centrifuge-5910-ri-to-accelerate-results/'],['Model and rotor options','https://www.eppendorf.com/us-en/Products/Centrifugation/Multipurpose-Centrifuges/Centrifuge-5910Ri-p-PF-963296']],'ep'],
+ ['Thermo ST4R Plus · TX-1000',4,'2019 brochure','tx1000.webp','Photo: TX-1000 rotor','The TX-1000 can hold four 1 L containers. The brochure date documents the setup, not when it was designed.',[['Thermo product brochure','https://documents.thermofisher.com/TFS-Assets/LED/brochures/6157_ThermoFisher_eBro-print__SORVALL%20FINAL%20819.pdf#page=41'],['TX-1000 rotor listing','https://www.thermofisher.com/order/catalog/product/75003017']]],
+ ['Eppendorf 5810 R · S-4-104',3,'2019 brochure','s4104.webp','Photo: S-4-104 rotor','Four round 750 mL buckets. Eppendorf lists 92 positions for 13 mm blood tubes with the relevant adapters.',[['Eppendorf rotor comparison',''+bro]],'ep'],
+ ['Beckman V-15R · VS 4.750',3,'2022 launch','beck.webp','Photo: VS 4.750 rotor','Four 750 mL buckets. The listed maximum force differs by voltage and setup.',[['2022 Beckman launch','https://www.beckman.kr/news/allegra-v-15r-benchtop-centrifuge-launched'],['VS 4.750 rotor listing','https://www.beckman.kr/centrifuges/rotors/swinging-bucket/c63142']]],
+ ['Eppendorf 5810 R · A-4-81',2,'2019 brochure','a481.webp','Photo: A-4-81 rotor','Four rectangular 500 mL buckets. Despite the lower liter rating, Eppendorf lists 100 positions for 13 mm blood tubes with the relevant adapters.',[['Eppendorf rotor comparison',''+bro]],'ep']
+ ],
+ hormone:[
+ ['Roche cobas e 801',300,'2016 launch','e801.webp','Photo: analyzer','Roche rates the module at up to 300 tests per hour. It reads light generated during the test.',[['2016 Roche launch','https://www.roche.com/investors/updates/inv-update-2016-06-20'],['Roche specifications','https://diagnostics.roche.com/global/en/products/instruments/cobas-e-801-ins-2202.html'],['FDA TSH comparison','https://www.accessdata.fda.gov/cdrh_docs/reviews/K220134.pdf#page=31']],'roche'],
+ ['Roche cobas e 402',120,'2021 launch','e402.webp','Photo: analyzer','Roche rates the module at up to 120 tests per hour. It uses the same broad light-reading principle as the e 801.',[['2021 Roche launch','https://www.roche.com/investors/updates/inv-update-2021-03-17'],['Roche specifications','https://diagnostics.roche.com/us/en/products/instruments/cobas-e-402-ins-6350.html'],['FDA TSH comparison','https://www.accessdata.fda.gov/cdrh_docs/reviews/K220134.pdf#page=31']],'roche']
+ ],
+ handheld:[
+ ['Siemens epoc · syringe',92,'2006 platform record','epoc.webp','Photo: newer epoc NXS host','FDA records show the original epoc platform by 2006. The photo is the later NXS host, not the 2006 unit.',[['2006 FDA record','https://www.accessdata.fda.gov/cdrh_docs/pdf6/K061597.pdf#page=1'],['Siemens NXS announcement and photo','https://www.siemens-healthineers.com/press/releases/epoc-nxs.html'],['Sample specifications','https://www.siemens-healthineers.com/blood-gas/blood-gas-systems/epoc-blood-analysis-system']]],
+ ['Abbott i-STAT 1 · CHEM8+',95,'2003 FDA record','istat.webp','Photo: i-STAT 1','The 2003 FDA record documents the reader, not the launch of CHEM8+. FDA compared CHEM8+ glucose and creatinine with a lab analyzer, not with both devices shown here.',[['2003 FDA reader record','https://www.accessdata.fda.gov/cdrh_docs/pdf3/K031739.pdf#page=1'],['FDA CHEM8+ comparison','https://www.accessdata.fda.gov/cdrh_docs/reviews/K183678.pdf#page=14'],['Product listing','https://www.blockscientific.com/abbott-i-stat-1-system']],'abbott'],
+ ['Nova Prime Plus · benchtop',135,'2018 FDA record','nova.webp','Photo: Prime Plus','The Prime Plus is a benchtop unit. The 135 µL value is its device input and does not establish a more or less accurate result.',[['2018 FDA decision','https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K173797'],['Nova specifications','https://www.novabiomedical.com/blood-gas-analyzers/stat-profile-prime-plus/'],['Product listing and photo','https://www.medicalexpo.it/prod/nova-biomedical/product-75210-939971.html']]]
+ ]
+};
+function rank(key){
+ pressed('compare',key);
+ const [title,unit,limit]=stages[key],rows=rowsByType[key],el=q('#rank'),max=Math.max(...rows.map(r=>r[1]));
+ el.replaceChildren(node('h3',title));const note=node('p',limit);note.className='rank-limit';
+ for(const [label,val,year,pic,caption,details,sources,group] of rows){
+  const row=node('button'),bar=node('span'),fill=node('i'),count=node('span',unit==='/hr'?val+'/hr':val+' '+unit);
+  row.type='button';row.className='rank-row';row.setAttribute('aria-haspopup','dialog');
+  const tile=node('span'),img=node('img');tile.className='rank-pic';img.src='./lab-media/'+pic;img.alt='';img.loading='lazy';img.width=144;img.height=104;tile.append(img);
+  const name=node('span',label);name.className='rank-name';name.append(node('small',year));
+  const next=node('span','›');next.className='rank-next';next.setAttribute('aria-hidden','true');
+  bar.className='rank-bar';bar.setAttribute('aria-hidden','true');count.className='rank-num';fill.style.width=(100*val/max)+'%';bar.append(fill);row.append(tile,name,bar,count,next);
+  row.onclick=()=>{
+   const p=group?patents[group]:[];
+   sheet([label,details,...sources],row);
+   const figure=node('figure'),large=node('img'),cap=node('figcaption',caption);large.src=img.src;large.alt=label+' — '+caption.replace('Photo: ','');large.className='compare-photo';figure.className='compare-figure';figure.append(large,cap);facts.prepend(figure);
+   const wrap=node('section');wrap.className='model-patents';wrap.append(node('h3','Patents'));
+   wrap.append(node('p',p.length?'Related designs. Neither patent is confirmed for this exact model.':'No exact model patent verified.'));
+   if(p.length){const list=node('ul');for(const [name,link] of p){const item=node('li'),a=node('a',name);a.href=link;item.append(a);list.append(item)}wrap.append(list)}
+   facts.append(wrap);
+  };
+  el.append(row)
  }
- const more=node('button','Patents & evidence');more.type='button';more.className='source';
- more.onclick=()=>sheet([detail[0],detail[1]+' The patents describe related designs; they are not verified as features of these exact models.',...detail.slice(2)],more);el.append(more)
+ el.append(note);
 }
 for(const b of document.querySelectorAll('[data-compare]'))b.onclick=()=>rank(b.dataset.compare);rank('spin');
 
