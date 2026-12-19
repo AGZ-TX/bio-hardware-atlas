@@ -13,6 +13,8 @@ h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(50px,8vw,108px);letter-spacing:-.0
 dialog{width:min(515px,calc(100% - 22px));max-height:86dvh;border-radius:13px;border:1px solid var(--rule);color:var(--ink);background:var(--surface);padding:21px}dialog::backdrop{background:#172426b9}dialog h2{font-size:29px}dialog p,dialog dl{margin:9px 0}dialog a{color:var(--green)}dialog form{text-align:center;margin-top:14px}dialog button{padding:7px 15px;border-radius:7px;border:1px solid var(--green);background:var(--green);color:white}dialog li{margin:6px 0}
 @media(max-width:690px){.wrap{width:calc(100% - 26px)}.mast{min-height:50px}.mast nav{gap:11px;font-size:12px}h1{margin:23px 0 16px}.stage{grid-template-columns:1fr}.diagram{padding:10px 12px 0}.diagram svg{max-height:178px}.readout{padding:13px 14px}.readout h2{font-size:22px}.count{margin-top:4px}.readout .tabs{margin:8px 0}.figlabels{font-size:11px;margin:1px 0 7px}#prepare{margin-bottom:29px}.section{margin-top:25px;padding-top:18px}.volume{padding:10px}.prices{gap:5px}.item{padding:7px}.item svg{height:52px}.item span{font-size:11px}.more a{width:100%;text-align:center}dialog button{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+@media(max-width:720px){.mast{align-items:flex-start;flex-direction:column;gap:3px;padding:8px 0 7px}.mast nav{width:100%;gap:4px 13px;flex-wrap:wrap}.mast nav a{display:inline-flex;align-items:center;min-height:36px}}
+.mast .equipment-link{font-weight:700;color:var(--green)}
 
 .stage .diagram{padding:0;min-height:100%;background:#1b2928}.diagram img{display:block;width:100%;height:100%;max-height:none;aspect-ratio:1.65;object-fit:cover}
 .product-photo{height:155px;display:block;border-radius:7px;overflow:hidden;background:#fff;margin-bottom:9px}.product-photo img{width:100%;height:100%;object-fit:contain;display:block}.price-detail{border:0;background:none;text-align:left;width:100%;padding:0;border-radius:5px}
@@ -55,8 +57,16 @@ dialog.tasso-open{width:min(920px,calc(100% - 24px));max-width:none}
 .tasso-film>p{font-size:.8rem;color:#455850;margin:0 0 9px}
 
 .tasso-open h2{margin:0 0 10px}.tasso-film video:focus-visible{outline:2px solid #477f70;outline-offset:3px}
-@media(max-width:720px){.mast{align-items:flex-start;flex-direction:column;gap:3px;padding:8px 0 7px}.mast nav{width:100%;gap:4px 13px;flex-wrap:wrap}.mast nav a{display:inline-flex;align-items:center;min-height:36px}}
-.mast .equipment-link{font-weight:700;color:var(--green)}
+dialog.rotor-dialog{width:min(760px,calc(100% - 24px));padding:clamp(14px,2.4vw,23px)}
+.rotor-view video{display:block;width:100%;aspect-ratio:16/9;background:#182325;border-radius:8px;object-fit:contain}
+.rotor-chapters{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rotor-chapters button{flex:1;white-space:nowrap;font:inherit;font-size:.78rem;padding:8px 5px;border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--ink);min-height:36px}
+.rotor-chapters button[aria-pressed=true]{background:#e6eee6;border-color:#799486;color:#204e41}
+.rotor-note{font-size:.78rem;color:#526258;margin:8px 0 0}
+.rotor-evidence{border-top:1px solid var(--rule);padding-block:10px;margin-top:12px;font-size:.90rem}
+.rotor-evidence summary{cursor:pointer;font-weight:650}.rotor-evidence img{margin-top:10px}
+.rotor-evidence h3{margin:12px 0 4px}.rotor-evidence ul{padding-left:22px}
+@media(max-width:430px){.rotor-chapters button{font-size:.69rem;padding-inline:3px}}
 </style><link rel="describedby" href="./llms.txt"></head><body><main class="wrap">
 <header class="mast"><a href="./#blood-setups">← Specimen atlas</a><nav aria-label="Sections"><a class="equipment-link" href="#compare">Equipment</a><a href="#prepare">Prepare</a><a href="#draw">Blood volume</a><a href="#home-draw">Home collection</a><a href="#supplies">Costs</a></nav></header>
 <h1>Blood lab plan</h1>
@@ -160,7 +170,42 @@ function list(key){pressed('price',key);q('#price-list').replaceChildren(...pric
  button.append(node('strong',item[0]),node('b',item[1]),node('span',item[2]));button.onclick=()=>sheet([item[0],...item.slice(4)],button);card.append(button);return card
  }))}
 for(const b of document.querySelectorAll('[data-price]'))b.onclick=()=>list(b.dataset.price);
-list('supplies');const bro='https://www.camlab.co.uk/amfile/file/download/file/809/product/112745/#page=10';
+list('supplies');const rotorFilms=[
+ {id:'5910',feature:'S-4×Universal: one rotor takes several types of container.',manual:'https://www.eppendorf.com/product-media/doc/en/987972/Centrifugation_Operating-manual_Centrifuge-5910-Ri.pdf#page=97',pat:[['Rotor recess makes room as the bucket swings · US11247215B2 · 2022','https://patents.google.com/patent/US11247215B2/en']]},
+ {id:'tx1000',feature:'TX-1000: the top button releases the rotor; ClickSeal covers fit on the buckets.',manual:'https://documents.thermofisher.com/TFS-Assets/LED/manuals/50142047-b-Thermo%20Scientific%20TX-1000%20Rotor-en.pdf',pat:[['Push-button rotor coupling · US7837607B2 · 2010','https://patents.google.com/patent/US7837607B2/en'],['A second rotor-lock design · US8678987B2 · 2014','https://patents.google.com/patent/US8678987B2/en']]},
+ {id:'s4104',feature:'S-4-104: the round buckets take round tube racks.',manual:'https://www.eppendorf.com/product-media/doc/en/335094/Centrifugation_Brochure_Centrifuge-5804_5804-R_5810_5810-R_Reliable-Performance-Centrifuge-5804-5804-R-Centrifuge-5810-5810-R.pdf#page=10',pat:[['Bucket airflow and noise reduction · US6746391B2 · 2004','https://patents.google.com/patent/US6746391B2/en'],['Rotor recess and hanger geometry · US11247215B2 · 2022','https://patents.google.com/patent/US11247215B2/en']]},
+ {id:'beck',feature:'VS 4.750: four round buckets hang from the rotor and swing out on their pins.',manual:'https://www.beckman.kr/centrifuges/rotors/swinging-bucket/c63142',pat:[['A sloped rotor surface supports a swinging bucket · US4670004A · 1987','https://patents.google.com/patent/US4670004A/en']]},
+ {id:'a481',feature:'A-4-81: the same 5810 R machine, with rectangular buckets and different racks.',manual:'https://www.eppendorf.com/product-media/doc/en/337722/Centrifugation_Operating-manual_Centrifuge-5804-5804-R_Centrifuge-5810-5810-R.pdf#page=66',pat:[['Bucket airflow and noise reduction · US6746391B2 · 2004','https://patents.google.com/patent/US6746391B2/en'],['Rotor recess and hanger geometry · US11247215B2 · 2022','https://patents.google.com/patent/US11247215B2/en']]}
+];
+function rotorSheet(film,label,details,sources,img,row){
+ sheet([label,film.feature],row);dialog.classList.add('rotor-dialog');
+ const hero=node('section');hero.className='rotor-view';
+ const v=node('video');v.controls=true;v.playsInline=true;v.preload='none';
+ v.poster='./lab-media/rotor-'+film.id+'.webp';v.src='./lab-media/rotor-'+film.id+'.mp4';v.setAttribute('aria-label',label+' working cutaway');
+ const track=node('track');track.kind='captions';track.srclang='en';track.label='English';track.src='./lab-media/rotor-'+film.id+'.vtt';v.append(track);
+ hero.append(v);
+ const nav=node('div');nav.className='rotor-chapters';nav.setAttribute('aria-label','Animation chapters');nav.setAttribute('role','group');
+ const names=[film.id==='tx1000'?'Lock & cover':'Load', 'Swing','Separate','Stop & check'];
+ const times=[0,1.64,3.20,5.94], buttons=[];
+ for(let i=0;i<times.length;i++){
+  const b=node('button',names[i]);b.type='button';b.setAttribute('aria-pressed',String(i===0));buttons.push(b);
+  b.onclick=()=>{
+   if(!v.readyState){v.addEventListener('loadedmetadata',()=>{v.currentTime=times[i];},{once:true});}
+   else{v.currentTime=times[i];}
+   v.play().catch(()=>{});
+  };nav.append(b);
+ }
+ function active(){let at=0;times.forEach((t,i)=>{if(v.currentTime+.027>=t)at=i;});buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===at)));}
+ v.addEventListener('timeupdate',active);v.addEventListener('seeked',active);
+ const note=node('p','Illustrated cutaway. Spin is slowed; sample separation is sped up.'); note.className='rotor-note';
+ hero.append(nav,note);facts.prepend(hero);
+ const evidence=node('details');evidence.className='rotor-evidence';evidence.append(node('summary','Product photo, manual & patents'));
+ const real=node('img');real.src=img.src;real.alt=label+' manufacturer or seller photo';real.className='compare-photo';real.loading='lazy';evidence.append(real,node('p',details));
+ function links(entries){const list=node('ul');for(const [name,href] of entries){const a=node('a',name),li=node('li');a.href=href;a.target='_blank';a.rel='noreferrer';li.append(a);list.append(li);}return list;}
+ evidence.append(links([['Manufacturer documentation',film.manual],...sources]),node('h3','Related designs'),node('p','These patents explain related ideas. The exact patent-to-model match is not confirmed.'),links(film.pat));facts.append(evidence);
+ dialog.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();dialog.classList.remove('rotor-dialog');},{once:true});
+}
+const bro='https://www.camlab.co.uk/amfile/file/download/file/809/product/112745/#page=10';
 const stages={
  spin:['Bucket capacity','L','More bucket space does not mean better test results. Tube count also depends on the adapter.'],
  hormone:['Rated tests per hour','/hr','Rated speed is not accuracy. FDA compared TSH on the two Roche platforms, but did not establish an accuracy winner.'],
@@ -201,6 +246,7 @@ function rank(key){
   const next=node('span','›');next.className='rank-next';next.setAttribute('aria-hidden','true');
   bar.className='rank-bar';bar.setAttribute('aria-hidden','true');count.className='rank-num';fill.style.width=(100*val/max)+'%';bar.append(fill);row.append(tile,name,bar,count,next);
   row.onclick=()=>{
+   if(key==='spin')return rotorSheet(rotorFilms.find(f=>pic===f.id+'.webp'),label,details,sources,img,row);
    const p=group?patents[group]:[];
    sheet([label,details,...sources],row);
    const figure=node('figure'),large=node('img'),cap=node('figcaption',caption);large.src=img.src;large.alt=label+' — '+caption.replace('Photo: ','');large.className='compare-photo';figure.className='compare-figure';figure.append(large,cap);facts.prepend(figure);
