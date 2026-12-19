@@ -57,6 +57,12 @@ dialog{border:1px solid var(--line);border-radius:16px;max-width:min(640px,calc(
 @media(max-width:770px){.ov-set-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:450px){.ov-set-grid,.ov-chem-grid{grid-template-columns:1fr}.ov-setups{padding:9px}.ov-set-head p{font-size:12px}}
 
+.ov-prep{background:#eaf1e8;border-left:4px solid #4b8474;border-radius:7px;padding:10px 12px;margin:8px 0 12px}
+.ov-prep h4,.ov-measure-head h4{font-size:16px;margin:0 0 6px}.ov-prep h4 span,.ov-measure-head h4 span{display:inline-grid;place-items:center;border-radius:50%;background:#d7e8dc;color:#234c42;width:23px;height:23px;font-size:13px;margin-right:5px}
+.ov-prep p,.ov-measure-note{margin:3px 0 6px;color:#41574c;font-size:13px}.ov-prep details summary{cursor:pointer;color:#225c50;font-size:13px;font-weight:650}.ov-prep details button{padding:4px 8px;margin:4px 8px 4px 0}
+.ov-measure-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.ov-set-grid,.ov-chem-grid{align-items:start}
+
 </style></head><body><main class="wrap">
 <header class="mast"><span class="brand"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 15L9 4l9 12H2z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 12l9-4M9 12l9-.5M9 12l9 3" stroke="currentColor" stroke-width="1"/></svg>Bio Hardware</span><nav aria-label="Browse"><a href="#overlap">Overlap</a><a href="#spec3d">3D tests</a><a href="#specimens">Specimens</a><a href="#lab">Lab tools</a></nav></header>
 <h1>Specimen spectrum</h1>
@@ -71,7 +77,10 @@ dialog{border:1px solid var(--line);border-radius:16px;max-width:min(640px,calc(
 <section id="overlap" class="ov" aria-labelledby="ov-title">
  <header><div class="ov-eye">METHOD COMPARISON</div><h2 id="ov-title">What tests share</h2><p>Find tests that use the same type of tool or follow the same step.</p></header>
  <section id="blood-setups" class="ov-setups" aria-labelledby="bu-title">
-   <div class="ov-set-head"><div><h3 id="bu-title">Blood: what one setup can cover</h3><p>Select setups to see distinct marker coverage, without counting a marker twice.</p></div><div class="ov-score" aria-live="polite"></div></div>
+   <div class="ov-set-head"><div><h3 id="bu-title">Blood testing: prepare, then measure</h3><p>Preparing blood and measuring a marker are two different jobs.</p></div></div>
+   <div class="ov-prep"></div>
+   <div class="ov-measure-head"><h4><span>2</span> Measure with an analyzer</h4><div class="ov-score" aria-live="polite"></div></div>
+   <p class="ov-measure-note">Choose analyzers to compare coverage. If two can measure the same marker, it counts once.</p>
    <div class="ov-set-grid"></div>
    <div class="ov-summary"></div>
    <details class="ov-manual ov-reagents"><summary>Which chemicals are shared?</summary><div class="ov-chem-grid"></div></details>
@@ -81,12 +90,12 @@ dialog{border:1px solid var(--line);border-radius:16px;max-width:min(640px,calc(
    <label>Specimen<select id="ov-spec"></select></label><label>Marker<select id="ov-marker"></select></label>
    <div class="ov-modes" aria-label="Map type"><button type="button" data-ov-mode="e" aria-pressed="true">Tools</button><button type="button" data-ov-mode="p" aria-pressed="false">Steps</button></div>
  </div>
- <div class="ov-key"><span id="ov-count" aria-live="polite"></span><span><i></i> Darker = more workflows</span></div>
+ <div class="ov-key"><span id="ov-count" aria-live="polite"></span><span><i></i> Darker = used in more test methods</span></div>
  <div class="ov-grid" tabindex="0" role="region" aria-label="Overlap matrix. Scroll to see more methods."></div>
  <div class="ov-hit" aria-live="polite"></div>
  <details class="ov-manual"><summary>Compare any two tests</summary><div class="ov-pickers"><label>First test<select id="ov-a"></select></label><label>Second test<select id="ov-b"></select></label></div><div class="ov-compare" aria-live="polite"></div></details>
  </details>
- <footer>Shared tools or steps do not make specimens interchangeable. One test can appear in several columns. The map covers the methods in this atlas, not all possible tests.</footer>
+ <footer>Shared tools or steps do not make specimens interchangeable. The table counts test methods that use each tool or step. A marker can have several methods, and a method can appear in several columns.</footer>
 </section>
 
 <section id="spec3d" aria-labelledby="sp-title">
@@ -665,19 +674,33 @@ return {newStudio};
  function summary(){
   const active=D.sets.filter(s=>chosen.has(s[0])), methods=active.filter(s=>s[4].length).length;
   const covered=new Set(active.flatMap(s=>s[4]));
-  q('.ov-score').textContent=covered.size+' of '+bloodMarkers.length+' blood markers · '+methods+' selected setups that measure';
+  q('.ov-score').textContent=(methods?covered.size+' of '+bloodMarkers.length+' blood markers covered by selected analyzers':'No analyzers selected');
   const target=q('.ov-summary');target.replaceChildren();
   if(covered.size){const p=N('div');p.append(mk('strong','Covered: '),document.createTextNode(labels([...covered])));target.append(p)}
-  else target.append(mk('div','No markers measured by this selection.'));
+  else target.append(mk('div','Select an analyzer above to see which markers it can measure.'));
   const not=bloodMarkers.filter(k=>!covered.has(k));
   const d=N('details');d.append(mk('summary','Not covered by this selection ('+not.length+')'),mk('p',labels(not)||'None.'));target.append(d);
  }
- for(const s of D.sets){
+ const prep=q('.ov-prep'), spin=D.rows.filter(r=>r.s==='blood'&&r.e.includes('centrifuge')), spinMarkers=[...new Set(spin.flatMap(r=>r.marker))];
+ const h=mk('h4');h.append(mk('span','1'),document.createTextNode(' Prepare the sample'));
+ const stats=mk('strong','A centrifuge is used in '+spin.length+' of '+D.rows.filter(r=>r.s==='blood').length+' blood test methods','ov-prep-stat');
+ const dl=N('details'); dl.append(mk('summary','See markers with a method that uses a centrifuge ('+spinMarkers.length+')'),mk('p',labels(spinMarkers)));
+ const jump=mk('button','See all '+spin.length+' methods');jump.type='button';jump.addEventListener('click',()=>{
+    q('.ov-matrix').open=true;spec.value='blood';marker.value='';mode='e';
+    for(const x of area.querySelectorAll('[data-ov-mode]'))x.setAttribute('aria-pressed',String(x.dataset.ovMode===mode));
+    sel={s:'blood',feature:'centrifuge'};draw();
+    const h=hit.querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true});hit.scrollIntoView({block:'start'});
+ });
+ dl.append(jump);
+ const ref=mk('div',null,'ov-sources');ref.append(makeLink('Mayo: preparing blood samples','https://www.mayocliniclabs.com/specimen/preparation/index.php?question=1'));
+ dl.append(ref);
+ prep.append(h,stats,mk('p','A centrifuge spins blood to separate its parts. The analyzer measures what’s in the prepared sample.'),mk('p','Some tests use whole blood and skip this step, including a complete blood count and the A1c methods shown here.'),dl);
+ for(const s of D.sets.filter(s=>s[0]!=='prep')){
   const [id,tier,title,subtitle,keys,note,limit,refs]=s;
   const card=mk('article',null,'ov-set'),meter=mk('div',null,'ov-meter'),fill=N('b');fill.style.width=(100*keys.length/8)+'%';meter.append(fill);
   const flag=N('input');flag.type='checkbox';flag.checked=chosen.has(id);flag.setAttribute('aria-label','Include '+title);
   flag.onchange=()=>{if(flag.checked)chosen.add(id);else chosen.delete(id);summary()};
-  const l=N('label');l.append(flag,document.createTextNode(keys.length?keys.length+' blood '+(keys.length===1?'marker':'markers'):'0 markers · prep only'));
+  const l=N('label');l.append(flag,document.createTextNode(keys.length+' '+(keys.length===1?'marker':'markers')+' this analyzer can measure'));
   const d=N('details');d.append(mk('summary','Coverage & supplies'),mk('p',subtitle+(keys.length?' · '+labels(keys):'')),mk('p',note),mk('p',limit));
   if(id==='e402'){
     const pack=N('details'), ul=N('ul');pack.append(mk('summary','Individual U.S. reagent packs'));
@@ -704,9 +727,9 @@ return {newStudio};
  function detail(rows){
   hit.replaceChildren();
   const matches=rows.filter(r=>(!sel?.feature||r[mode].includes(sel.feature))&&(!sel?.s||r.s===sel.s));
-  let title=sel?.feature?D[mode][sel.feature]:'Tests in this view';if(sel?.s)title+=' · '+D.specimens[sel.s];
+  let title=sel?.feature?(sel.feature==='centrifuge'?'Test methods that use a centrifuge':D[mode][sel.feature]):'Tests in this view';if(sel?.s)title+=' · '+D.specimens[sel.s];
   if(!sel&&matches.length===D.rows.length){hit.append(mk('h3','Select a cell to inspect the overlap'),mk('p','Every number counts method examples, not markers measured by the tool. Compare two examples below.'));return}
-  hit.append(mk('h3',title),mk('p', matches.length+' matching '+(matches.length===1?'workflow':'workflows')+' · '+new Set(matches.flatMap(r=>r.marker)).size+' distinct markers'+(sel?.feature==='centrifuge'?' · Prep only: the centrifuge measures 0 markers.':'')+(sel?.feature&&info[sel.feature]?' · '+info[sel.feature]:'')));
+  hit.append(mk('h3',title),mk('p', matches.length+' matching '+(matches.length===1?'test method':'test methods')+' · '+new Set(matches.flatMap(r=>r.marker)).size+' distinct markers'+(sel?.feature==='centrifuge'?' · These methods use a spin to prepare the sample. A separate instrument measures the marker.':'')+(sel?.feature&&info[sel.feature]?' · '+info[sel.feature]:'')));
   if(!matches.length){hit.append(mk('p','This atlas has no documented workflow for that combination.'));return}
   const list=mk('div',null,'ov-results');
   for(const r of matches){
@@ -736,7 +759,7 @@ return {newStudio};
   thd.append(heading);
   for(const [sid,title] of ss){const tr=N('tr'), hdr=mk('th',title,'ov-pin');hdr.scope='row';tr.append(hdr);
    for(const [key,t,max] of feats){const td=N('td'),ct=rows.filter(r=>r.s===sid&&r[mode].includes(key)).length;
-    if(ct){const btn=action(ct+' '+(ct===1?'workflow':'workflows'),()=>select(sid,key,btn));const level=Math.min(4,ct-1);btn.style.setProperty('--heat',['#e0eee3','#bbd9ca','#8cbaaa','#39796d','#275b50'][level]);btn.style.setProperty('--fg',level>=3?'white':'#243d33');btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label',title+': '+t+', '+ct+' '+(ct===1?'entry':'entries'));td.append(btn);}
+    if(ct){const btn=action(ct+' '+(ct===1?'method':'methods'),()=>select(sid,key,btn));const level=Math.min(4,ct-1);btn.style.setProperty('--heat',['#e0eee3','#bbd9ca','#8cbaaa','#39796d','#275b50'][level]);btn.style.setProperty('--fg',level>=3?'white':'#243d33');btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label',title+': '+t+', used in '+ct+' '+(ct===1?'test method':'test methods'));td.append(btn);}
     else td.append(mk('span','·','ov-empty'));
     tr.append(td);
    }body.append(tr)
