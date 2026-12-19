@@ -1,0 +1,16 @@
+# Bio Hardware Atlas
+
+> Public reference for specimen types, laboratory test methods, shared instruments, and model-based blood lab planning.
+
+Read the public pages without credentials. Research index entries link to private Markdown; they require an authorized GitHub account. The public index does not reproduce the underlying protocols or pricing evidence.
+
+## Public pages
+
+- [Specimen Spectrum Atlas](https://agz-tx.github.io/bio-hardware-atlas/): Visual reference for specimen types and laboratory test methods.
+- [Method overlap](https://agz-tx.github.io/bio-hardware-atlas/#overlap): Compare shared tools, steps, and blood marker coverage.
+- [Blood lab plan](https://agz-tx.github.io/bio-hardware-atlas/Blood-Test-Lab-Plan.html): Compare collection, preparation, analyzers, and documented cost assumptions.
+- [Research index](https://agz-tx.github.io/bio-hardware-atlas/Research-Index.html): Topic-based navigation to private project evidence.
+
+## Optional
+
+- [Private Markdown inventory](https://github.com/AGZ-TX/Bio-Hardware/blob/main/research/README.md): Detailed evidence links for authorized repository members.
