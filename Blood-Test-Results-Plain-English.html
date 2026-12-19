@@ -184,6 +184,9 @@ html.blood-embedded .mast,html.blood-embedded #spectrum,html.blood-embedded #spe
 html.blood-embedded .wrap{width:100%;max-width:none}
 html.blood-embedded .blood3{margin:0;padding:0;border:0}
 html.blood-embedded #walk-view>div{margin-block:0}
+/* Give playback and notes room; limit the picture, not the whole viewer. */
+html.blood-embedded .cine-visual{max-height:clamp(220px, 49vw, 590px)}
+html.blood-embedded .cine-visual canvas{object-fit:contain}
 </style><script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("blood-embedded");</script></head><body><main class="wrap">
 <header class="mast"><span class="brand"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 15L9 4l9 12H2z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 12l9-4M9 12l9-.5M9 12l9 3" stroke="currentColor" stroke-width="1"/></svg>Bio Hardware</span><nav aria-label="Browse"><a href="#blood-walkthrough">Blood in 3D</a><a href="#spectrum">Spectrum</a><a href="#specimens">Specimens</a><a href="#lab">Lab tools</a></nav></header>
 <section class="work blood3" id="blood-walkthrough" aria-labelledby="walk-title">
@@ -732,19 +735,18 @@ const Cine=(()=>{
   const f=cyl(obj,.245,.226,1,fluidMat,0,.31,0,72),men=tor(obj,.244,.012,fluid(0x98233e),0,.52,0);
   const feed=cyl(obj,.023,.021,1,fluidMat,0,.28,0,48);
   // EDTA/heparin/whole blood: the capped tube rotates after it has left the closed transfer line.
-  const tracer=Array.from({length:16},(_,i)=>ball(obj,.016,fluid(0xb53b53),(rnd(i+50)-.5)*.28,0,(rnd(i+20)-.5)*.23,1,.47,1));
   const label=prepared?'Separated|sample':whole?(sensor?'Whole blood':'Whole blood'):gel?'Clot activator|Separator gel':k==='trace'?'Trace-element|sample':clot?'Clot tube':k==='edta'?'EDTA blood':'Heparin blood';
   const rr=.283, ww=.56, hh=.31;
   mesh(obj,new T.CylinderGeometry(rr,rr,hh,40,1,true,-ww/(2*rr),ww/rr),
      new T.MeshBasicMaterial({map:labelImg(label,'#e9efe9','#233a34',ww/hh),polygonOffset:true,polygonOffsetFactor:-1}),0,1.46,0,false).renderOrder=8;
   if(prepared){
-   inlet.visible=false;obj.position.x=.25;
+   inlet.visible=false;back.position.x=.51;
    const stand=group(subject,-.92,0,-.06);
    box(stand,1.02,.145,1.05,rim,0,.076,0,.077);
    for(const j of [-.27,0,.27]){const u=cyl(stand,.083,.077,.73,j===0?tubeShell:carbon,j,.48,.04,40);cyl(stand,.096,.097,.092,rim,j,.86,.04,40);}
    feeFix();
-   function feeFix(){feed.visible=false;f.material.color.setHex(0xe0b970);men.material.color.setHex(0xeccf8e);f.scale.y=.82;f.position.y=.65;men.position.y=1.06;}
-   return p=>{const a=ramp(p,.07,.77);obj.position.x=.25*(1-a);obj.position.y=.15*Math.sin(a*Math.PI);};
+   function feeFix(){feed.visible=false;f.material.color.setHex(0xdab16c);f.material.transmission=.21;f.material.thickness=.25;men.material.color.setHex(0xe7c68b);f.scale.y=.82;f.position.y=.65;men.position.y=1.06;}
+   return ()=>{};
   }
   return p=>{
    const a=ramp(p,.10,.60),len=a*1.13,base=gel?.29:.23;
@@ -754,9 +756,7 @@ const Cine=(()=>{
    const end=ramp(p,.76,.99);
    obj.rotation.z=clot?0:-.46*Math.sin(Math.PI*end);
    obj.position.y=clot?0:.22*Math.sin(Math.PI*end);
-   const e=ramp(p,.74,.93);
    if(clot)fluidMat.color.setHex(0x77142d);
-   for(let i=0;i<tracer.length;i++){const o=tracer[i];o.visible=!clot&&e>0&&e<.999;o.position.y=base+.05+len*(.17+.63*((rnd(i+2)+.27*e)%1));}
   };
  }
 

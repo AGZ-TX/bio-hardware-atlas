@@ -97,27 +97,20 @@ dialog{border:1px solid var(--line);border-radius:16px;max-width:min(640px,calc(
 .bt-head{display:flex;align-items:baseline;gap:10px 22px;flex-wrap:wrap;margin:28px 0 18px}
 .bt-head h1{margin:0}
 .bt-head>span{font-size:.88rem;color:#4e5d53;font-variant-numeric:tabular-nums}
-.bt-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;padding:0 0 17px;border-bottom:1px solid var(--line)}
-.bt-group h2{font-size:.8rem;letter-spacing:0;margin:0 0 7px;color:#4e5d53}
-.bt-group>div{display:flex;flex-wrap:wrap;gap:5px}
-.bt-group a{display:inline-flex;align-items:center;min-height:34px;padding:4px 8px;border:1px solid #d4ddd0;border-radius:6px;background:#f8f8f1;font-size:.81rem;line-height:1.2;text-decoration:none}
-.bt-group a:hover{background:#ebf1e7}.bt-group a[aria-current]{background:#22574b;color:white;border-color:#22574b}
 .bt-player{margin:13px 0 30px;min-width:0}
 .bt-player iframe{display:block;width:100%;height:642px;border:0;color-scheme:light}
 .bt-player>a{font-size:.79rem;color:#425b51}
 .bt-spectrum-title{font-size:clamp(29px,5vw,57px);margin:40px 0 12px;letter-spacing:-.05em}
-@media(max-width:800px){.bt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:640px){.mast{height:auto;min-height:48px;padding:5px 0}.mast nav[aria-label=Browse]{gap:6px 10px}.bt-head{gap:6px;margin:20px 0 12px}.bt-head>span{font-size:.76rem}.bt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bt-group a{font-size:.76rem;min-height:32px;padding-inline:6px}.bt-player{margin-top:12px}.bt-player iframe{height:625px}}
-@media(max-width:640px){.bt-grid{grid-template-columns:1fr;gap:7px}.bt-group{display:grid;grid-template-columns:64px minmax(0,1fr);gap:3px 6px}.bt-group h2{margin:8px 0;font-size:.68rem}.bt-group a{min-height:29px;font-size:.72rem}.bt-group>div{gap:4px}}
+.bt-picker{display:grid;gap:5px;width:min(100%,374px);margin:0 0 14px}
+.bt-picker label{font-size:.80rem;color:#4e5d53}
+.bt-picker select{width:100%;min-height:43px;border:1px solid #bac9bb;border-radius:7px;background:#fafaf4;color:var(--ink);font:inherit;padding:6px 9px;cursor:pointer}
+.bt-picker select:focus-visible{outline:2px solid #22574b;outline-offset:2px}
+@media(max-width:640px){.mast{height:auto;min-height:48px;padding:5px 0}.mast nav[aria-label=Browse]{gap:6px 10px}.bt-head{gap:6px;margin:20px 0 12px}.bt-head>span{font-size:.76rem}.bt-picker select{font-size:16px}.bt-player iframe{height:625px}}
 </style></head><body><main class="wrap">
 <header class="mast"><span class="brand"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 15L9 4l9 12H2z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 12l9-4M9 12l9-.5M9 12l9 3" stroke="currentColor" stroke-width="1"/></svg>Bio Hardware</span><nav aria-label="Browse"><a href="#blood-tests">Blood tests</a><a href="#spectrum">Spectrum</a><a href="#overlap">Overlap</a><a href="#spec3d">3D tests</a><a href="#specimens">Specimens</a><a href="#lab">Lab tools</a><a href="./Research-Index.html">Research index</a></nav></header>
 <section id="blood-tests" aria-labelledby="bt-title">
 <div class="bt-head"><h1 id="bt-title">Blood tests in 3D</h1><span>26 markers &amp; panels · 52 methods</span></div>
-<div class="bt-grid"><section class="bt-group" aria-label="Vitamins"><h2>Vitamins</h2><div><a data-bt="vita" href="./Blood-Test-Results-Plain-English.html?test=vita#blood-walkthrough">Vitamin A</a><a data-bt="b1" href="./Blood-Test-Results-Plain-English.html?test=b1#blood-walkthrough">Vitamin B1</a><a data-bt="b9" href="./Blood-Test-Results-Plain-English.html?test=b9#blood-walkthrough">Folate (B9)</a><a data-bt="b12" href="./Blood-Test-Results-Plain-English.html?test=b12#blood-walkthrough">Vitamin B12</a><a data-bt="vitc" href="./Blood-Test-Results-Plain-English.html?test=vitc#blood-walkthrough">Vitamin C</a><a data-bt="vitd" href="./Blood-Test-Results-Plain-English.html?test=vitd#blood-walkthrough">Vitamin D</a><a data-bt="vite" href="./Blood-Test-Results-Plain-English.html?test=vite#blood-walkthrough">Vitamin E</a></div></section>
-<section class="bt-group" aria-label="Minerals"><h2>Minerals</h2><div><a data-bt="mg" href="./Blood-Test-Results-Plain-English.html?test=mg#blood-walkthrough" aria-current="true" >Magnesium</a><a data-bt="iron" href="./Blood-Test-Results-Plain-English.html?test=iron#blood-walkthrough">Ferritin</a><a data-bt="zn" href="./Blood-Test-Results-Plain-English.html?test=zn#blood-walkthrough">Zinc</a><a data-bt="cu" href="./Blood-Test-Results-Plain-English.html?test=cu#blood-walkthrough">Copper</a><a data-bt="se" href="./Blood-Test-Results-Plain-English.html?test=se#blood-walkthrough">Selenium</a><a data-bt="iodine" href="./Blood-Test-Results-Plain-English.html?test=iodine#blood-walkthrough">Iodine</a></div></section>
-<section class="bt-group" aria-label="Hormones"><h2>Hormones</h2><div><a data-bt="testo" href="./Blood-Test-Results-Plain-English.html?test=testo#blood-walkthrough">Testosterone</a><a data-bt="e2" href="./Blood-Test-Results-Plain-English.html?test=e2#blood-walkthrough">Estradiol</a><a data-bt="cortisol" href="./Blood-Test-Results-Plain-English.html?test=cortisol#blood-walkthrough">Cortisol</a><a data-bt="tsh" href="./Blood-Test-Results-Plain-English.html?test=tsh#blood-walkthrough">TSH</a></div></section>
-<section class="bt-group" aria-label="Chemistry"><h2>Chemistry</h2><div><a data-bt="albumin" href="./Blood-Test-Results-Plain-English.html?test=albumin#blood-walkthrough">Albumin</a><a data-bt="amino" href="./Blood-Test-Results-Plain-English.html?test=amino#blood-walkthrough">Amino acids</a><a data-bt="glucose" href="./Blood-Test-Results-Plain-English.html?test=glucose#blood-walkthrough">Glucose</a><a data-bt="a1c" href="./Blood-Test-Results-Plain-English.html?test=a1c#blood-walkthrough">Hemoglobin A1c</a><a data-bt="chloride" href="./Blood-Test-Results-Plain-English.html?test=chloride#blood-walkthrough">Chloride</a><a data-bt="m3" href="./Blood-Test-Results-Plain-English.html?test=m3#blood-walkthrough">Methylmalonic acid (MMA)</a></div></section>
-<section class="bt-group" aria-label="Panels &amp; other"><h2>Panels &amp; other</h2><div><a data-bt="m1" href="./Blood-Test-Results-Plain-English.html?test=m1#blood-walkthrough">Complete blood count (CBC)</a><a data-bt="m2" href="./Blood-Test-Results-Plain-English.html?test=m2#blood-walkthrough">Comprehensive metabolic panel (CMP)</a><a data-bt="m0" href="./Blood-Test-Results-Plain-English.html?test=m0#blood-walkthrough">Amyloid beta ratio</a></div></section></div>
+<div class="bt-picker"><label for="bt-marker">Blood marker or panel</label><select id="bt-marker"><optgroup label="Vitamins"><option value="vita">Vitamin A</option><option value="b1">Vitamin B1</option><option value="b9">Folate (B9)</option><option value="b12">Vitamin B12</option><option value="vitc">Vitamin C</option><option value="vitd">Vitamin D</option><option value="vite">Vitamin E</option></optgroup><optgroup label="Minerals"><option value="mg" selected>Magnesium</option><option value="iron">Ferritin</option><option value="zn">Zinc</option><option value="cu">Copper</option><option value="se">Selenium</option><option value="iodine">Iodine</option></optgroup><optgroup label="Hormones"><option value="testo">Testosterone</option><option value="e2">Estradiol</option><option value="cortisol">Cortisol</option><option value="tsh">TSH</option></optgroup><optgroup label="Chemistry"><option value="albumin">Albumin</option><option value="amino">Amino acids</option><option value="glucose">Glucose</option><option value="a1c">Hemoglobin A1c</option><option value="chloride">Chloride</option><option value="m3">Methylmalonic acid (MMA)</option></optgroup><optgroup label="Panels &amp; other"><option value="m1">Complete blood count (CBC)</option><option value="m2">Comprehensive metabolic panel (CMP)</option><option value="m0">Amyloid beta ratio</option></optgroup></select></div>
 <div id="bt-player" class="bt-player"><iframe title="Blood test animation and results" allow="fullscreen" src="./Blood-Test-Results-Plain-English.html?test=mg&amp;embed=1" loading="lazy"></iframe><a id="bt-full" href="./Blood-Test-Results-Plain-English.html?test=mg#blood-walkthrough">Open full viewer ↗</a></div>
 </section>
 <h2 id="spectrum" class="bt-spectrum-title">Specimen spectrum</h2>
@@ -841,27 +834,27 @@ return {newStudio};
 })();
 
 </script><script>(()=>{
- const box=document.getElementById('blood-tests'),frame=box?.querySelector('iframe');if(!frame)return;
- const full=box.querySelector('#bt-full'), all=[...box.querySelectorAll('[data-bt]')];
+ const box=document.getElementById('blood-tests'),frame=box?.querySelector('iframe'), picker=box?.querySelector('#bt-marker');if(!frame||!picker)return;
+ const full=box.querySelector('#bt-full');
  const origin=location.protocol==='file:'?'*':location.origin;
  const go=k=>{
-  const a=all.find(a=>a.dataset.bt===k);if(!a)return;
-  all.forEach(b=>b.toggleAttribute('aria-current',a===b));a.setAttribute('aria-current','true');
-  full.href=a.href;const embedded=a.getAttribute('href').split('#')[0]+'&embed=1';
+  if(![...picker.options].some(o=>o.value===k))return;
+  picker.value=k;
+  const url=new URL('./Blood-Test-Results-Plain-English.html',location.href);
+  url.searchParams.set('test',k);url.hash='blood-walkthrough';full.href=url;
+  url.hash='';url.searchParams.set('embed','1');
   if(frame.dataset.ready==='1')frame.contentWindow.postMessage({kind:'atlas-blood-select',marker:k},origin);
-  else frame.src=embedded;
+  else frame.src=url;
  };
- const chosen=new URLSearchParams(location.search).get('blood');
- if(chosen)go(chosen);
- for(const a of all)a.addEventListener('click',e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!window.postMessage)return;
-  e.preventDefault();go(a.dataset.bt);
-  const u=new URL(location.href);u.searchParams.set('blood',a.dataset.bt);if(location.protocol!=='file:')window.history.replaceState(null,'',u);
-  if(innerWidth<=640)box.querySelector('#bt-player').scrollIntoView({block:'start'});
+ const chosen=new URLSearchParams(location.search).get('blood');if(chosen)go(chosen);
+ picker.addEventListener('change',()=>{
+  go(picker.value);
+  const u=new URL(location.href);u.searchParams.set('blood',picker.value);
+  if(location.protocol!=='file:')window.history.replaceState(null,'',u);
  });
  addEventListener('message',e=>{
   if(e.source!==frame.contentWindow||(origin!=='*'&&e.origin!==origin)||e.data?.kind!=='atlas-blood-size')return;
-  frame.dataset.ready='1';frame.style.height=Math.min(720,Math.max(352,Number(e.data.height)||642))+'px';
+  frame.dataset.ready='1';frame.style.height=Math.min(2200,Math.max(352,Number(e.data.height)||642))+'px';
  });
 })();
 </script></body></html>
