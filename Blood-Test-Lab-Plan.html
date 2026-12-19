@@ -27,8 +27,23 @@ dialog{width:min(515px,calc(100% - 22px));max-height:86dvh;border-radius:13px;bo
 .spoon-slot{position:relative;display:block;width:clamp(38px,10vw,76px);height:30px}.spoon-slot img{width:100%;height:calc(100% - 5px);object-fit:contain;display:block}.spoon-slot:after{content:'';position:absolute;inset:auto 2px 0;height:3px;border-radius:5px;background:linear-gradient(to right,#4b806a var(--fill),#dbe6dc var(--fill))}
 @media(max-width:560px){.rank{padding:10px}.rank-row{grid-template-columns:56px 1fr auto 10px;gap:5px 8px;font-size:.86rem}.rank-bar{grid-column:2/4;grid-row:2;height:5px}.rank-next{grid-column:4;grid-row:1/3}.rank-pic img{height:44px}.spoon-line{grid-template-columns:120px 1fr;font-size:.82rem}.spoon-slot{height:23px}}
 @media(max-width:390px){.mast nav{gap:7px}.mast>a{font-size:12px}}
+.home-devices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-device{min-width:0;padding:0 0 14px;background:var(--surface);color:inherit;border:1px solid var(--rule);border-radius:11px;text-align:left;font:inherit;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;height:100%}
+.home-device img{background:white;display:block;object-fit:contain;width:100%;height:clamp(120px,16vw,188px);margin-bottom:12px;padding:7px}
+.home-device>span{padding:0 13px}
+.home-name{display:flex;justify-content:space-between;gap:4px;align-items:center;font-weight:700;font-size:clamp(.94rem,1.6vw,1.22rem)}
+.home-name span{color:var(--green);font-size:1.3em}.home-kind{color:#526258;font-size:.83rem}.home-metric{line-height:1.4;font-size:.82rem;margin-top:9px;color:#40574e}
+.home-device:hover{border-color:var(--green);background:#eef3eb}.home-device:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.home-frequency{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0 0}
+.home-frequency>div{background:#e8eee5;border-radius:9px;padding:11px 13px;display:grid;gap:3px}.home-frequency span,.home-limit{font-size:.84rem;color:#3d5148}.home-limit{margin:.7rem 0 0}
+@media(max-width:570px){.home-devices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-device>span{padding:0 9px}.home-device img{height:111px;margin-bottom:8px}.home-frequency{grid-template-columns:1fr;gap:7px}}
+@media(max-width:570px){
+ .home-device[data-home-device=fast]{grid-column:1/-1;display:grid;grid-template-columns:106px 1fr;grid-template-rows:auto auto auto;align-content:center;align-items:center;padding:0 10px 0 0}
+ .home-device[data-home-device=fast] img{grid-row:1/4;height:96px;margin:0}
+ .home-device[data-home-device=fast] .home-name{align-self:end}.home-device[data-home-device=fast] .home-kind{align-self:center}.home-device[data-home-device=fast] .home-metric{align-self:start;margin:2px 0 5px}
+}
 </style></head><body><main class="wrap">
-<header class="mast"><a href="./#blood-setups">← Specimen atlas</a><nav aria-label="Sections"><a href="#prepare">Prepare</a><a href="#draw">Blood volume</a><a href="#supplies">Costs</a><a href="#compare">Compare</a></nav></header>
+<header class="mast"><a href="./#blood-setups">← Specimen atlas</a><nav aria-label="Sections"><a href="#prepare">Prepare</a><a href="#draw">Blood volume</a><a href="#home-draw">Home collection</a><a href="#supplies">Costs</a><a href="#compare">Compare</a></nav></header>
 <h1>Blood lab plan</h1>
 <section id="prepare" aria-labelledby="prep-title"><div class="stage"><figure class="diagram">
 <img id="prep-visual" src="./lab-media/gel.webp" width="950" height="575" alt="Blender render of separated blood in front of a centrifuge rotor at rest." fetchpriority="high">
@@ -45,6 +60,31 @@ dialog{width:min(515px,calc(100% - 22px));max-height:86dvh;border-radius:13px;bo
 <div class="spoon-chart" id="spoon-chart" aria-label="Same volume in level measuring tablespoons"></div>
 <div class="breakdown"><span style="--sw:#498a72"><i></i><b>Estimated draw</b></span><span id="draw-addon" hidden>Includes a 10 mL amyloid draw</span></div>
 <button type="button" class="source" data-detail="draw">Volume breakdown</button></figure></section>
+<section class="section" id="home-draw" aria-labelledby="home-title">
+ <div class="sectop"><h2 id="home-title">Collect blood at home</h2></div>
+ <div class="home-devices">
+  <button type="button" class="home-device" data-home-device="tasso" aria-haspopup="dialog">
+   <img src="./lab-media/tasso-home.webp" alt="" loading="lazy" width="450" height="290">
+   <span class="home-name">Tasso+ <span aria-hidden="true">›</span></span>
+   <span class="home-kind">Upper arm · mail-in kit</span><span class="home-metric"><b>1.3 / 10</b> average pain in one study</span>
+  </button>
+  <button type="button" class="home-device" data-home-device="tap" aria-haspopup="dialog">
+   <img src="./lab-media/tap-home.webp" alt="" loading="lazy" width="450" height="290">
+   <span class="home-name">YourBio TAP II <span aria-hidden="true">›</span></span>
+   <span class="home-kind">Upper arm · mail-in kit</span><span class="home-metric"><b>1.4 / 10</b> average pain in the same study</span>
+  </button>
+  <button type="button" class="home-device" data-home-device="fast" aria-haspopup="dialog">
+   <img src="./lab-media/fast-home.webp" alt="" loading="lazy" width="450" height="290">
+   <span class="home-name">Accu-Chek FastClix <span aria-hidden="true">›</span></span>
+   <span class="home-kind">Fingertip · glucose meter</span><span class="home-metric"><b>One drop</b> not a mail-in lab draw</span>
+  </button>
+ </div>
+ <div class="home-frequency">
+  <div><b>Upper-arm kits</b><span>One use per device. No universal daily limit established. Follow the ordering lab’s schedule.</span></div>
+  <div><b>Glucose fingersticks</b><span>Follow your diabetes plan. Use a fresh lancet for each check.</span></div>
+ </div>
+ <p class="home-limit">Use the kit your lab accepts for that test. These small samples do not replace the blood volume shown above. No independent sales ranking was found.</p>
+</section>
 <section class="section" id="supplies" aria-labelledby="cost-title"><div class="sectop"><h2 id="cost-title">Costs</h2><span class="scopes">U.S. listings · Dec 2026</span></div>
 <div class="tabs" aria-label="Cost category"><button type="button" aria-pressed="true" data-price="supplies">Supplies</button><button type="button" aria-pressed="false" data-price="gear">Equipment</button></div>
 <div class="prices" id="price-list" aria-live="polite"></div></section>
@@ -160,4 +200,11 @@ function rank(key){
 }
 for(const b of document.querySelectorAll('[data-compare]'))b.onclick=()=>rank(b.dataset.compare);rank('spin');
 
+const homeStudy='https://pmc.ncbi.nlm.nih.gov/articles/PMC9476144/';
+const homeDetails={
+ tasso:['Tasso+','In a 70-person study of people with inflammatory rheumatic disease, 35 used Tasso+. Average pain was 1.3 out of 10 versus 2.9 for their vein draw. Tasso reports 0.2–0.6 mL across its tube options on average; the sample can be smaller. Tasso reports two million devices sold across its range by October 2025, not two million Tasso+ units. In the U.S., ask the ordering lab or provider about a compatible prescription kit. Each device is single-use; this is not a daily maximum.',['Pain and sample study',homeStudy],['FDA clearance and intended use','https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221131.pdf#page=5'],['Tasso product and photo','https://www.tassoinc.com/tasso-plus'],['Manufacturer volume and access FAQ','https://www.tassoinc.com/faq'],['Manufacturer shipment milestone','https://www.tassoinc.com/press-releases']],
+ tap:['YourBio TAP II','In the same study, 35 people used TAP II. Average pain was 1.4 out of 10 versus 2.5 for their vein draw. The study did not establish that either arm device hurt less than the other. TAP II is a single-use upper-arm collector. Service, model and test availability vary by country and lab. No general daily maximum was established.',['Pain and sample study',homeStudy],['TAP II service example and photo','https://www.qured.com/blog/at-home-blood-testing-a-new-standard-for-blood-collection/']],
+ fast:['Accu-Chek FastClix','For a glucose meter that uses a drop of blood, not for collecting a mail-in panel. The handle is for one person. Use each lancet once; the drum’s six lancets are not a daily limit. The number and timing of checks depend on your diabetes care plan. The upper-arm study did not measure pain for this device.',['U.S. FastClix instructions','https://www.accu-chek.com/document/accu-chek-fastclix-lancing-device-owners-booklet-english/download?inline='],['American Diabetes Association: when to check','https://diabetes.org/living-with-diabetes/treatment-care/checking-your-blood-sugar'],['Manufacturer photo','https://www.accu-chek.co.uk/support/fastclix']]
+};
+for(const b of document.querySelectorAll('[data-home-device]'))b.onclick=()=>sheet(homeDetails[b.dataset.homeDevice],b);
 </script></body></html>
