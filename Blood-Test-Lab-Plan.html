@@ -55,8 +55,10 @@ dialog.tasso-open{width:min(920px,calc(100% - 24px));max-width:none}
 .tasso-film>p{font-size:.8rem;color:#455850;margin:0 0 9px}
 
 .tasso-open h2{margin:0 0 10px}.tasso-film video:focus-visible{outline:2px solid #477f70;outline-offset:3px}
+@media(max-width:720px){.mast{align-items:flex-start;flex-direction:column;gap:3px;padding:8px 0 7px}.mast nav{width:100%;gap:4px 13px;flex-wrap:wrap}.mast nav a{display:inline-flex;align-items:center;min-height:36px}}
+.mast .equipment-link{font-weight:700;color:var(--green)}
 </style><link rel="describedby" href="./llms.txt"></head><body><main class="wrap">
-<header class="mast"><a href="./#blood-setups">← Specimen atlas</a><nav aria-label="Sections"><a href="#prepare">Prepare</a><a href="#draw">Blood volume</a><a href="#home-draw">Home collection</a><a href="#supplies">Costs</a><a href="#compare">Compare</a></nav></header>
+<header class="mast"><a href="./#blood-setups">← Specimen atlas</a><nav aria-label="Sections"><a class="equipment-link" href="#compare">Equipment</a><a href="#prepare">Prepare</a><a href="#draw">Blood volume</a><a href="#home-draw">Home collection</a><a href="#supplies">Costs</a></nav></header>
 <h1>Blood lab plan</h1>
 <section id="prepare" aria-labelledby="prep-title"><div class="stage"><figure class="diagram">
 <img id="prep-visual" src="./lab-media/gel.webp" width="950" height="575" alt="Blender render of separated blood in front of a centrifuge rotor at rest." fetchpriority="high">
